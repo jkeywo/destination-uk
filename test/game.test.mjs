@@ -92,11 +92,13 @@ test("nearest city reveals only its initial across the full deck", () => {
     assert.match(source(city, 8), /#geography$/);
   }
 });
-test("private choice, four shared cards and delayed replacement", () => {
+test("three shared cards redraw after elimination and on a new round", () => {
   let m = start(76),
     [secret, other] = m.board.cities;
-  assert.equal(m.board.hand.length, 4);
-  assert.equal(m.deck.length, 12);
+  assert.equal(m.board.hand.length, 3);
+  assert.equal(m.deck.length, 13);
+  const opening = m.board.hand;
+  const stock = m.deck;
   assert.equal(doBoard(m, "choose", secret), m);
   assert.equal(ask(m), m);
   m = phone(m, "choose", secret);
@@ -107,20 +109,21 @@ test("private choice, four shared cards and delayed replacement", () => {
     m,
   );
   m = ask(m);
-  assert.equal(m.board.hand.length, 3);
+  assert.deepEqual(m.board.hand, opening.slice(1));
   assert.equal(ask(m), m);
   assert.equal(doBoard(m, "answered"), m);
   m = phone(m, "answered");
-  assert.equal(m.board.hand.length, 3);
+  assert.deepEqual(m.board.hand, opening.slice(1));
   m = doBoard(m, "eliminate", other);
-  assert.equal(m.board.hand.length, 4);
-  assert.equal(m.board.stock, 11);
+  assert.deepEqual(m.board.hand, stock.slice(0, 3));
+  assert.deepEqual(m.deck.slice(-2), opening.slice(1));
+  assert.equal(m.board.stock, 12);
   assert.equal(doBoard(m, "arrest", other), m);
   m = doBoard(m, "arrest", secret);
   assert.equal(m.board.score.Detectives, 1);
   assert.equal(doBoard(m, "arrest", secret), m);
   const next = doBoard(m, "next");
-  assert.deepEqual(next.board.hand, m.board.hand);
+  assert.deepEqual(next.board.hand, stock.slice(3, 6));
   assert.ok(!next.board.cities.some((c) => m.board.cities.includes(c)));
   assert.equal(next.secret, null);
 });
@@ -137,7 +140,7 @@ test("spy wins via elimination, wrong arrest and mid-question arrest", () => {
   assert.equal(m.board.result.champion, "Spy");
   assert.equal(doBoard(m, "next"), m);
   m = doBoard(m, "again");
-  assert.equal(m.board.stock, 12);
+  assert.equal(m.board.stock, 13);
   assert.equal(m.remaining.length, 70);
 });
 for (const earlier of [1, 2])
@@ -148,6 +151,8 @@ for (const earlier of [1, 2])
       const [target, ...rest] = m.board.cities;
       m = phone(m, "choose", target);
       for (let k = 0; k < 4; k++) {
+        assert.equal(m.board.hand.length, Math.min(3, 16 - seen.size));
+        assert.ok(m.board.hand.every((card) => !seen.has(card)));
         seen.add(m.board.hand[0]);
         m = phone(ask(m), "answered");
         if (i === 3 && k === 3) {

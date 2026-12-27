@@ -42,7 +42,7 @@ import {
   WifiOff,
   History,
 } from "lucide-react";
-import { questions, wording, type Board, type Side } from "./game.ts";
+import { handSize, questions, wording, type Board, type Side } from "./game.ts";
 import { phone, post, url, reset, useLink, startAuto } from "./link.ts";
 import { cities, answer, scales, source } from "./data.ts";
 
@@ -522,7 +522,7 @@ function Main({ link }: { link: Link }) {
           Informant cards
         </Title>
         <div className="hand">
-          {Array.from({ length: 4 }, (_, slot) => {
+          {Array.from({ length: handSize }, (_, slot) => {
             const id = b.hand[slot];
             if (id === undefined)
               return (

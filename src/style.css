@@ -365,7 +365,7 @@ header {
   line-height: 1.24;
 }
 .hand {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .clue,
 .empty {
@@ -763,9 +763,11 @@ dialog::backdrop {
   .turn .big {
     display: none;
   }
-  .places,
-  .hand {
+  .places {
     grid-template-columns: 1fr 1fr;
+  }
+  .hand {
+    grid-template-columns: 1fr;
   }
   .placename {
     min-height: 44px;

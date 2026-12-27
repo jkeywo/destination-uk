@@ -83,6 +83,7 @@ function shuffled(size: number) {
   }
   return list;
 }
+export const handSize = 3;
 export function start(size: number, rev = 0): Match {
   const remaining = shuffled(size),
     deck = shuffled(questions.length);
@@ -92,7 +93,7 @@ export function start(size: number, rev = 0): Match {
     phase: "choose",
     cities: remaining.splice(0, 6),
     out: [],
-    hand: deck.splice(0, 4),
+    hand: deck.splice(0, handSize),
     stock: deck.length,
     score: { Spy: 0, Detectives: 0 },
     played: [],
@@ -132,8 +133,9 @@ export function act(prev: Match, a: Action, source: "phone" | "board"): Match {
     return prev;
   const m = structuredClone(prev),
     b = m.board;
-  function refill() {
-    while (b.hand.length < 4 && m.deck.length) b.hand.push(m.deck.shift()!);
+  function redraw() {
+    m.deck.push(...b.hand);
+    b.hand = m.deck.splice(0, handSize);
     b.stock = m.deck.length;
   }
   if (a.type === "again" && b.result?.champion)
@@ -143,6 +145,7 @@ export function act(prev: Match, a: Action, source: "phone" | "board"): Match {
     b.cities = m.remaining.splice(0, 6);
     b.out = [];
     b.played = [];
+    redraw();
     delete b.result;
     m.secret = null;
     b.phase = "choose";
@@ -173,10 +176,10 @@ export function act(prev: Match, a: Action, source: "phone" | "board"): Match {
     !b.out.includes(a.city)
   ) {
     if (a.type === "eliminate" && b.phase !== "eliminate") return prev;
-    refill();
     if (a.type === "eliminate" && a.city !== m.secret) {
       b.out.push(a.city);
       b.phase = b.out.length === 5 ? "arrest" : "question";
+      if (b.phase === "question") redraw();
     } else {
       const winner: Side =
         a.type === "arrest" && a.city === m.secret ? "Detectives" : "Spy";
@@ -184,7 +187,7 @@ export function act(prev: Match, a: Action, source: "phone" | "board"): Match {
       const champion =
         b.score[winner] === 3
           ? winner
-          : b.hand.length === 0
+          : b.hand.length + b.stock === 0
             ? "Spy"
             : undefined;
       b.result = {
