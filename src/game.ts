@@ -42,6 +42,7 @@ export const stations = [
   "Fenchurch Street",
 ];
 export const directions = ["North", "South", "East", "West"];
+export const cityRadiusMiles = 26;
 export const questions = [
   { q: "What is the population?" },
   { q: "What is the most common type of home?" },
@@ -52,7 +53,7 @@ export const questions = [
     options: stations,
   },
   { q: "Which UK capital is closest?" },
-  { q: "How many other cities are within 25 miles?" },
+  { q: `How many other cities are within ${cityRadiusMiles} miles?` },
   { q: "Is the coast within 10 miles?" },
   {
     q: "How high is the city centre above sea level?",

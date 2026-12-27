@@ -1,6 +1,6 @@
 import entries from "./cities.json" with { type: "json" };
 import historySources from "./historySources.json" with { type: "json" };
-import { stations } from "./game.ts";
+import { cityRadiusMiles, stations } from "./game.ts";
 export const cities = entries;
 export type City = (typeof cities)[number];
 const named = (n: string) => cities.find((c) => c.name === n)!;
@@ -25,7 +25,7 @@ function miles(a: City, b: City) {
 }
 const yes = (v: boolean) => (v ? "Yes" : "No");
 const nearby = (a: City) =>
-  cities.filter((b) => a !== b && miles(a, b) <= 25).length;
+  cities.filter((b) => a !== b && miles(a, b) <= cityRadiusMiles).length;
 const fromLondon = (a: City) => miles(a, capitalCities[0]);
 
 // Inclusive percentiles with linear interpolation, before display rounding.

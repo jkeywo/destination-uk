@@ -68,7 +68,8 @@ test("76 distinct destinations and complete answers", () => {
   const york = cities.find((c) => c.name === "York");
   assert.equal(answer(york, 0), "142,000");
   assert.equal(answer(york, 5), "Edinburgh");
-  assert.equal(answer(york, 6), "2");
+  assert.match(questions[6].q, /26 miles/);
+  assert.equal(answer(york, 6), "3");
   assert.equal(answer(york, 10), "175 miles");
   const b = cities.find((c) => c.name === "Birmingham");
   assert.equal(answer(b, 4, "Marylebone"), "Yes");
@@ -144,14 +145,14 @@ for (const earlier of [1, 2])
     assert.equal(seen.size, 16);
     assert.equal(m.board.result.champion, earlier === 2 ? "Detectives" : "Spy");
   });
-test("scales use interpolated quartiles including tied values and ancient universities", () => {
+test("scales separate nearby city counts and include ancient universities", () => {
   assert.deepEqual(
     quartiles([30, 10, 20, 0]).map((t) => t.value),
     [7.5, 15, 22.5],
   );
   assert.deepEqual(
     scales[6].map((t) => t.label),
-    ["1", "2", "2"],
+    ["1", "2", "3"],
   );
   assert.deepEqual(
     scales[13].map((t) => t.label),
