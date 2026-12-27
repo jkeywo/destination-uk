@@ -15,12 +15,38 @@ const browser = await chromium.launch({
 });
 let phone;
 const board = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+// Optional in-process signalling. PeerJS still negotiates real WebRTC channels.
+const sockets = new Map();
+async function signalling(page) {
+  if (!process.env.LOCAL_SIGNAL) return;
+  await page.routeWebSocket(/wss:\/\/0\.peerjs\.com\//, (socket) => {
+    const id = new URL(socket.url()).searchParams.get("id");
+    sockets.set(id, socket);
+    socket.onClose(() => {
+      if (sockets.get(id) === socket) sockets.delete(id);
+    });
+    socket.onMessage((data) => {
+      const msg = JSON.parse(data);
+      if (msg.type === "HEARTBEAT") return;
+      const remote = sockets.get(msg.dst);
+      if (remote) remote.send(JSON.stringify({ ...msg, src: id }));
+      else socket.send(JSON.stringify({ type: "EXPIRE", src: msg.dst }));
+    });
+    socket.send(JSON.stringify({ type: "OPEN" }));
+  });
+}
+await signalling(board);
 function watch(p) {
   p.setDefaultTimeout(45000);
   p.on("pageerror", (e) => console.error(e.message));
   p.on("console", (m) => {
     if (["error", "warning"].includes(m.type()))
-      console.log(m.text().slice(0, 165));
+      console.log(
+        m
+          .text()
+          .replace(/\?.*?'/, "?…'")
+          .slice(0, 240),
+      );
   });
 }
 watch(board);
@@ -104,12 +130,14 @@ try {
     img.height,
   ).data;
   assert.ok(link.startsWith(base + "#spy="));
-  phone = await browser.newPage({
+  const mobile = await browser.newContext({
     viewport: { width: 390, height: 844 },
     isMobile: true,
     hasTouch: true,
   });
+  phone = await mobile.newPage();
   watch(phone);
+  await signalling(phone);
   await phone.goto(link);
   await phone.locator(".place").first().waitFor();
   await phone.waitForTimeout(600);
@@ -137,12 +165,42 @@ try {
   await board.locator(".place").nth(2).click();
   await button(board, "Eliminate");
   await board.getByText("11 in deck").waitFor();
+  if (process.env.LOCAL_SIGNAL) {
+    const id = "dx1-" + link.split("#spy=")[1];
+    const original = sockets.get(id);
+    await original.close();
+    for (
+      let i = 0;
+      i < 50 && (!sockets.has(id) || sockets.get(id) === original);
+      i++
+    )
+      await board.waitForTimeout(100);
+    assert.ok(sockets.has(id) && sockets.get(id) !== original);
+    await board.getByText("Spy connected").waitFor();
+  }
+  // A rescan can open a fresh tab before the previous connection closes.
+  const stranger = await browser.newPage();
+  await signalling(stranger);
+  await stranger.goto(link);
+  await stranger.getByText("In use", { exact: true }).waitFor();
+  await stranger.close();
+  await board.getByText("Spy connected").waitFor();
+  const previous = phone;
+  phone = await previous.context().newPage();
+  watch(phone);
+  await signalling(phone);
+  await phone.goto(link);
+  await phone.locator(".secret").waitFor({ timeout: 15000 });
+  assert.equal(await phone.locator(".secret").textContent(), city);
+  await previous.close();
+  await board.getByText("Spy connected").waitFor();
   await phone.reload();
   await phone.locator(".secret").waitFor();
   assert.equal(await phone.locator(".secret").textContent(), city);
   await board.reload();
   await board.getByText("Spy connected").waitFor();
   assert.equal(await board.locator(".out").count(), 1);
+  await board.getByText("11 in deck").waitFor();
   await board.locator(".place").first().click();
   await button(board, "Arrest");
   await board.getByText("Next round").waitFor();

@@ -117,31 +117,43 @@ function drop() {
     update(pair || match ? "Reconnecting" : "Connecting");
   next = Date.now() + 1400;
 }
-function connect(c: DataConnection) {
-  if (!phone && channel?.open && Date.now() - last < 6500) {
-    c.on("open", () => {
-      c.send({ kind: "busy" });
-      setTimeout(() => c.close(), 500);
-    });
-    return;
-  }
-  let authorised = false;
+function activate(c: DataConnection) {
   const old = channel;
   channel = c;
-  old?.close();
+  if (old?.open && !phone) {
+    old.send({ kind: "busy" });
+    setTimeout(() => old.close(), 500);
+  } else old?.close();
   last = Date.now();
+}
+function connect(c: DataConnection) {
+  const owner = peer;
+  let pending = !phone;
+  // An incoming connection must prove its identity before replacing a live spy.
+  if (phone) activate(c);
+  const timeout = setTimeout(() => {
+    pending = false;
+    if (channel === c) drop();
+    else c.close();
+    if (owner === peer && !channel) init();
+  }, 15000);
   c.on("open", () => {
     if (c === channel && phone)
       send({ kind: "hello", identity, restore: !!match });
   });
   c.on("close", () => {
+    pending = false;
+    clearTimeout(timeout);
     if (c === channel) drop();
   });
   c.on("error", () => {
+    pending = false;
+    clearTimeout(timeout);
     if (c === channel) drop();
+    else c.close();
   });
   c.on("data", (raw) => {
-    if (c !== channel || !raw || typeof raw !== "object") return;
+    if (owner !== peer || !raw || typeof raw !== "object") return;
     const msg = raw as {
       kind: string;
       identity: string;
@@ -150,6 +162,25 @@ function connect(c: DataConnection) {
       board: Board;
       action: Action;
     };
+    if (c !== channel) {
+      if (!pending || msg.kind !== "hello" || !c.open) return;
+      pending = false;
+      if (
+        !msg.identity ||
+        (pair && pair !== msg.identity) ||
+        (!msg.restore && board.rev > 0)
+      ) {
+        c.send({ kind: "busy" });
+        setTimeout(() => c.close(), 500);
+        return;
+      }
+      pair = msg.identity;
+      sessionStorage.setItem("dx-pair", pair);
+      activate(c);
+      update("Reconnecting");
+      send({ kind: "welcome", board });
+      return;
+    }
     last = Date.now();
     if (msg.kind === "ping") {
       send({ kind: "pong" });
@@ -158,40 +189,35 @@ function connect(c: DataConnection) {
     if (msg.kind === "pong") return;
     if (phone) {
       if (msg.kind === "busy") {
+        clearTimeout(timeout);
         update("In use");
+        drop();
         return;
       }
       if (msg.kind === "welcome") {
+        const latest = storage.getItem(key);
+        if (latest) {
+          match = JSON.parse(latest) as Match;
+          board = match.board;
+        }
+        if (board.rev < msg.board.rev) {
+          drop();
+          return;
+        }
         if (!match) {
           // Both screens show the same opening deal. Future draws stay on the phone.
           const seed = msg.board;
           if (seed.rev !== 0) return;
           adopt(fromDeal(cities.length, seed));
         }
+        clearTimeout(timeout);
         synced();
       } else if (msg.kind === "action" && match && state.online) {
         if (msg.rev === board.rev) adopt(act(match, msg.action, "board"));
         synced();
       }
-    } else if (msg.kind === "hello") {
-      if (
-        !msg.identity ||
-        (pair && (pair !== msg.identity || (!msg.restore && board.rev > 0)))
-      ) {
-        c.send({ kind: "busy" });
-        setTimeout(() => c.close(), 500);
-        return;
-      }
-      pair = msg.identity;
-      sessionStorage.setItem("dx-pair", pair);
-      authorised = true;
-      send({ kind: "welcome", board });
-    } else if (
-      msg.kind === "snapshot" &&
-      authorised &&
-      pair &&
-      msg.board?.rev >= board.rev
-    ) {
+    } else if (msg.kind === "snapshot" && pair && msg.board?.rev >= board.rev) {
+      clearTimeout(timeout);
       board = msg.board;
       storage.setItem(key, JSON.stringify(board));
       synced();
@@ -207,6 +233,7 @@ function init() {
   peer = p;
   p.on("open", () => {
     if (peer === p) {
+      if (state.online) return;
       update(
         phone ? "Connecting" : pair ? "Reconnecting" : "Ready",
         false,
@@ -220,7 +247,7 @@ function init() {
     else c.close();
   });
   p.on("error", (e) => {
-    if (peer !== p) return;
+    if (peer !== p || state.status === "In use") return;
     if (
       e.type === "peer-unavailable" ||
       e.type === "webrtc" ||
@@ -234,20 +261,26 @@ function init() {
   });
 }
 function tick() {
-  if (auto) return;
+  if (auto || state.status === "In use") return;
   const t = Date.now();
-  if (channel && t - last > (channel.open ? 13000 : 30000)) drop();
-  if (channel?.open) {
-    send({ kind: "ping" });
+  if (channel?.open && t - last > 13000) {
+    drop();
+    init();
     return;
   }
-  if (t < next || state.status === "In use") return;
-  if (!peer || peer.destroyed || (!peer.open && t - opened > 45000)) {
+  if (channel?.open) send({ kind: "ping" });
+  if (t < next) return;
+  if (
+    !peer ||
+    peer.destroyed ||
+    (!channel && !peer.open && t - opened > 15000)
+  ) {
     init();
     return;
   }
   if (peer.disconnected) {
     try {
+      opened = t;
       peer.reconnect();
     } catch {
       next = t + 3000;
@@ -267,7 +300,11 @@ export function useLink() {
       setInterval(tick, 2000);
       window.addEventListener("online", tick);
       document.addEventListener("visibilitychange", tick);
-      window.addEventListener("pagehide", () => peer?.destroy());
+      window.addEventListener("pagehide", () => {
+        if (auto) return;
+        if (channel) drop();
+        peer?.destroy();
+      });
       window.addEventListener("pageshow", tick);
     }
     return () => {
