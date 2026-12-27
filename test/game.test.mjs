@@ -1,0 +1,119 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { start, act, questions } from "../src/game.ts";
+import { cities, answer } from "../src/data.ts";
+const phone = (m, type, city) => act(m, { type, city }, "phone");
+const doBoard = (m, type, city) => act(m, { type, city }, "board");
+function ask(m) {
+  const card = m.board.hand[0];
+  return act(
+    m,
+    { type: "ask", card, option: questions[card].options?.[0] || "" },
+    "board",
+  );
+}
+test("76 distinct destinations and complete answers", () => {
+  assert.equal(cities.length, 76);
+  for (const k of ["code", "name"])
+    assert.equal(new Set(cities.map((c) => c[k])).size, 76);
+  for (const c of cities) {
+    for (const key of [
+      "home",
+      "industry",
+      "age",
+      "population",
+      "history",
+      "status",
+      "university",
+      "art",
+      "code",
+    ])
+      assert.ok(c[key]);
+    questions.forEach((q, id) =>
+      (q.options || [""]).forEach((opt) => {
+        const val = answer(c, id, opt);
+        assert.ok(
+          typeof val === "string" && val.length && !/NaN|undefined/.test(val),
+        );
+      }),
+    );
+  }
+  const york = cities.find((c) => c.name === "York");
+  assert.equal(answer(york, 0), "142,000");
+  assert.equal(answer(york, 5), "Edinburgh");
+  assert.equal(answer(york, 6), "2");
+  assert.equal(answer(york, 10), "175 miles");
+  const b = cities.find((c) => c.name === "Birmingham");
+  assert.equal(answer(b, 4, "Marylebone"), "Yes");
+  assert.equal(answer(b, 4, "Euston"), "Yes");
+  assert.equal(answer(b, 4, "Victoria"), "No");
+});
+test("private choice, four shared cards and delayed replacement", () => {
+  let m = start(76),
+    [secret, other] = m.board.cities;
+  assert.equal(m.board.hand.length, 4);
+  assert.equal(m.deck.length, 12);
+  assert.equal(doBoard(m, "choose", secret), m);
+  assert.equal(ask(m), m);
+  m = phone(m, "choose", secret);
+  assert.equal("secret" in m.board, false);
+  assert.equal(doBoard(m, "eliminate", other), m);
+  assert.equal(
+    act(m, { type: "ask", card: m.board.hand[0], option: "invalid" }, "board"),
+    m,
+  );
+  m = ask(m);
+  assert.equal(m.board.hand.length, 3);
+  assert.equal(ask(m), m);
+  assert.equal(doBoard(m, "answered"), m);
+  m = phone(m, "answered");
+  assert.equal(m.board.hand.length, 3);
+  m = doBoard(m, "eliminate", other);
+  assert.equal(m.board.hand.length, 4);
+  assert.equal(m.board.stock, 11);
+  assert.equal(doBoard(m, "arrest", other), m);
+  m = doBoard(m, "arrest", secret);
+  assert.equal(m.board.score.Detectives, 1);
+  assert.equal(doBoard(m, "arrest", secret), m);
+  const next = doBoard(m, "next");
+  assert.deepEqual(next.board.hand, m.board.hand);
+  assert.ok(!next.board.cities.some((c) => m.board.cities.includes(c)));
+  assert.equal(next.secret, null);
+});
+test("spy wins via elimination, wrong arrest and mid-question arrest", () => {
+  let m = start(76);
+  for (let i = 0; i < 3; i++) {
+    const [a, b] = m.board.cities;
+    m = phone(m, "choose", a);
+    if (!i) m = doBoard(phone(ask(m), "answered"), "eliminate", a);
+    else m = doBoard(i === 1 ? ask(m) : m, "arrest", b);
+    assert.equal(m.board.score.Spy, i + 1);
+    if (i !== 2) m = doBoard(m, "next");
+  }
+  assert.equal(m.board.result.champion, "Spy");
+  assert.equal(doBoard(m, "next"), m);
+  m = doBoard(m, "again");
+  assert.equal(m.board.stock, 12);
+  assert.equal(m.remaining.length, 70);
+});
+for (const earlier of [1, 2])
+  test("last card with " + earlier + " previous detective wins", () => {
+    let m = start(76);
+    const seen = new Set();
+    for (let i = 0; i < 4; i++) {
+      const [target, ...rest] = m.board.cities;
+      m = phone(m, "choose", target);
+      for (let k = 0; k < 4; k++) {
+        seen.add(m.board.hand[0]);
+        m = phone(ask(m), "answered");
+        if (i === 3 && k === 3) {
+          assert.equal(m.board.phase, "arrest");
+          assert.equal(doBoard(m, "eliminate", rest[k]), m);
+        } else if (k !== 3) m = doBoard(m, "eliminate", rest[k]);
+      }
+      m = doBoard(m, "arrest", i < earlier || i === 3 ? target : rest[4]);
+      if (i !== 3) m = doBoard(m, "next");
+    }
+    assert.equal(seen.size, 16);
+    assert.equal(m.board.result.champion, earlier === 2 ? "Detectives" : "Spy");
+  });

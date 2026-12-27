@@ -1,0 +1,111 @@
+import { chromium } from "@playwright/test";
+import { PNG } from "pngjs";
+import jsQR from "jsqr";
+import { strict as assert } from "node:assert";
+import { mkdir } from "node:fs/promises";
+import { preview } from "vite";
+const server = process.env.GAME_URL
+  ? null
+  : await preview({ preview: { host: "127.0.0.1", port: 4180 } });
+const base = process.env.GAME_URL || server.resolvedUrls.local[0];
+await mkdir(".scratch", { recursive: true });
+const browser = await chromium.launch({
+  channel: process.env.CHANNEL || "msedge",
+  headless: true,
+});
+let phone;
+const board = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+function watch(p) {
+  p.setDefaultTimeout(18000);
+  p.on("pageerror", (e) => console.error(e.message));
+  p.on("console", (m) => {
+    if (["error", "warning"].includes(m.type()))
+      console.log(m.text().slice(0, 165));
+  });
+}
+watch(board);
+const shot = (p, n) =>
+  p.screenshot({ path: ".scratch/" + n + ".png", fullPage: true });
+async function button(p, name) {
+  await p.getByRole("button", { name, exact: true }).click();
+}
+const layout = async (p) =>
+  p.evaluate(() => [
+    innerWidth,
+    innerHeight,
+    document.documentElement.scrollWidth,
+    document.documentElement.scrollHeight,
+  ]);
+try {
+  await board.goto(base);
+  await board.locator(".qr").waitFor();
+  await board.evaluate(() => document.fonts.ready);
+  await board.waitForTimeout(600);
+  console.log("board", await layout(board));
+  await shot(board, "board");
+  const img = PNG.sync.read(
+    Buffer.from(
+      (await board.locator(".qr").getAttribute("src")).split(",")[1],
+      "base64",
+    ),
+  );
+  const link = jsQR(
+    new Uint8ClampedArray(img.data),
+    img.width,
+    img.height,
+  ).data;
+  assert.ok(link.startsWith(base + "#spy="));
+  phone = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  watch(phone);
+  await phone.goto(link);
+  await phone.locator(".place").first().waitFor();
+  await phone.waitForTimeout(600);
+  await shot(phone, "phone");
+  const city = await phone.locator(".placename").first().textContent();
+  assert.deepEqual(
+    await board.locator(".placename").allTextContents(),
+    await phone.locator(".placename").allTextContents(),
+  );
+  await phone.locator(".place").first().click();
+  await button(phone, "Lock in");
+  await board.locator(".clue:enabled").first().click();
+  if (await board.locator(".options").count())
+    await board.locator(".options button").first().click();
+  await button(board, "Play card");
+  await phone.getByText("Answered", { exact: true }).waitFor();
+  await shot(phone, "answer");
+  await button(phone, "Answered");
+  await board.getByText("Eliminate or arrest").waitFor();
+  await board.locator(".place").nth(2).click();
+  await button(board, "Eliminate");
+  await board.getByText("11 in deck").waitFor();
+  await phone.reload();
+  await phone.locator(".secret").waitFor();
+  assert.equal(await phone.locator(".secret").textContent(), city);
+  await board.reload();
+  await board.getByText("Spy connected").waitFor();
+  assert.equal(await board.locator(".out").count(), 1);
+  await board.locator(".place").first().click();
+  await button(board, "Arrest");
+  await board.getByText("Next round").waitFor();
+  await shot(board, "result");
+  await button(board, "Next round");
+  await phone.getByText("Round 02").waitFor();
+  console.log(
+    "QR, WebRTC, card, elimination, both reloads, arrest and next round passed",
+  );
+} catch (e) {
+  console.log("board:", await board.locator("body").innerText());
+  if (phone) {
+    console.log("phone:", await phone.locator("body").innerText());
+    await shot(phone, "fail");
+  }
+  throw e;
+} finally {
+  await browser.close();
+  await server?.close();
+}
