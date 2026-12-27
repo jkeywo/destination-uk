@@ -401,12 +401,7 @@ function Sidebar({ link, show }: { link: Link; show: (m: Mode) => void }) {
                 <Radio className="big" />
                 <h2>Spy answering</h2>
               </>
-            ) : b.phase === "eliminate" ? link.auto ? null : (
-              <>
-                <MapPin className="big" />
-                <h2>Eliminate or arrest</h2>
-              </>
-            ) : b.phase === "arrest" ? (
+            ) : b.phase === "eliminate" ? null : b.phase === "arrest" ? (
               <>
                 <Target className="big" />
                 <h2>Final arrest</h2>
@@ -428,16 +423,17 @@ function Sidebar({ link, show }: { link: Link; show: (m: Mode) => void }) {
               </>
             )}
           </div>
-          {link.auto && b.phase === "eliminate" && (
-            <h2 className="city-action">
-              <MapPin /> Eliminate or Arrest
-            </h2>
-          )}
           {last && (
             <button className="secondary" onClick={() => show({ type: "log" })}>
               <History />
               Played · {b.played.length}
             </button>
+          )}
+          {b.phase === "eliminate" && (
+            <div className="city-action" role="status">
+              <h2>Eliminate or Arrest</h2>
+              <span>Select a city</span>
+            </div>
           )}
         </>
       )}

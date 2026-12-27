@@ -881,15 +881,21 @@ dialog::backdrop {
 .automated .turn {
   gap: 6px;
 }
-.automated .city-action {
+.city-action {
   width: 100%;
-  justify-content: center;
-  padding: 10px 6px;
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  background: #ffb95614;
+  padding: 12px 6px;
+  background: #041b1f80;
+  border-top: 1px solid var(--line);
+}
+.city-action h2 {
   color: var(--gold);
   font-size: clamp(18px, 1.55vw, 26px);
+}
+.city-action span {
+  display: block;
+  margin-top: 4px;
+  color: #b7cfcb;
+  font-size: clamp(14px, 1.05vw, 17px);
 }
 .clue:has(.scale) {
   gap: 6px;

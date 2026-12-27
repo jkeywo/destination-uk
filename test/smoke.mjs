@@ -112,12 +112,17 @@ try {
   await board.reload();
   assert.equal(await board.locator(".reply").innerText(), reply);
   await board.getByText("15 remaining").waitFor();
-  const actionBox = board.locator(".city-action");
-  await actionBox.waitFor();
-  assert.equal((await actionBox.innerText()).trim().toLowerCase(), "eliminate or arrest");
-  const replyBox = await board.locator(".reply").boundingBox();
-  assert.ok((await actionBox.boundingBox()).y >= replyBox.y + replyBox.height);
-  assert.equal(await board.locator(".clue:visible").count(), 0);
+  async function checkCityPrompt(mode) {
+    const actionBox = board.locator(".city-action");
+    await actionBox.waitFor();
+    assert.equal(await actionBox.locator("h2").textContent(), "Eliminate or Arrest");
+    assert.equal(await actionBox.locator("span").textContent(), "Select a city");
+    const played = await board.getByRole("button", { name: /Played/ }).boundingBox();
+    assert.ok((await actionBox.boundingBox()).y >= played.y + played.height);
+    await board.locator(".live").screenshot({ path: `.scratch/prompt-${mode}.png` });
+    assert.equal(await board.locator(".clue:visible").count(), 0);
+  }
+  await checkCityPrompt("auto");
   await board.locator(".place").first().click();
   await button(board, "Eliminate");
   const nextRound = board.getByRole("button", { name: "Next round" });
@@ -180,7 +185,7 @@ try {
   );
   await shot(phone, "answer");
   await button(phone, "Answered");
-  await board.getByText("Eliminate or arrest").waitFor();
+  await checkCityPrompt("paired");
   await board.locator(".place").nth(2).click();
   await button(board, "Eliminate");
   await board.locator(".clue:enabled").nth(3).waitFor();
