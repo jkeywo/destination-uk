@@ -44,7 +44,7 @@ export function quartiles(values: number[]) {
 }
 function scale(
   measure: (city: City) => number,
-  format: (value: number) => string,
+  format: (value: number) => string = (n) => String(Math.round(n)),
 ) {
   return quartiles(cities.map(measure)).map(({ percentile, value }) => ({
     percentile,
@@ -56,17 +56,14 @@ export const scales: Partial<Record<number, ReturnType<typeof scale>>> = {
     (c) => c.population,
     (n) => Math.round(n / 1000) + "k",
   ),
-  3: scale((c) => c.age, String),
-  6: scale(nearby, String),
+  3: scale((c) => c.age),
+  6: scale(nearby),
   8: scale(
     (c) => c.elevation,
     (n) => Math.round(n) + " m",
   ),
   10: scale(fromLondon, (n) => Math.round(n) + " mi"),
-  13: scale(
-    (c) => Number(c.university),
-    (n) => String(Math.round(n)),
-  ),
+  13: scale((c) => Number(c.university)),
 };
 const notes = "https://github.com/jkeywo/destination-uk/blob/main/DATA.md";
 export function source(c: City, id: number): string {

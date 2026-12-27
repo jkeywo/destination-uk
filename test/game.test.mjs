@@ -152,8 +152,12 @@ test("scales separate nearby city counts and use recorded university years", () 
     [7.5, 15, 22.5],
   );
   assert.deepEqual(
+    scales[3].map((t) => t.label),
+    ["34", "37", "39"],
+  );
+  assert.deepEqual(
     scales[6].map((t) => t.label),
-    ["1", "2", "3.25"],
+    ["1", "2", "3"],
   );
   assert.deepEqual(
     scales[13].map((t) => t.label),
