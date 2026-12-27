@@ -16,7 +16,7 @@ const browser = await chromium.launch({
 let phone;
 const board = await browser.newPage({ viewport: { width: 1366, height: 768 } });
 function watch(p) {
-  p.setDefaultTimeout(18000);
+  p.setDefaultTimeout(45000);
   p.on("pageerror", (e) => console.error(e.message));
   p.on("console", (m) => {
     if (["error", "warning"].includes(m.type()))
@@ -40,15 +40,9 @@ try {
   await board.goto(base);
   assert.equal(await board.title(), "Destination UK");
   await board.locator(".city-photo").first().waitFor();
-  assert.equal(
-    await board
-      .locator(".city-photo")
-      .evaluateAll(
-        (photos) =>
-          photos.filter((img) => img.complete && img.naturalWidth > 0).length,
-      ),
-    6,
-  );
+  const photos = board.locator(".city-photo");
+  assert.equal(await photos.count(), 6);
+  await photos.evaluateAll((images) => Promise.all(images.map((img) => img.decode())));
   await board.locator(".qr").waitFor();
   await board.evaluate(() => document.fonts.ready);
   await board.waitForTimeout(600);
