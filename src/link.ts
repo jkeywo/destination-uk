@@ -1,6 +1,14 @@
 import Peer, { type DataConnection } from "peerjs";
 import { useEffect, useState } from "react";
-import { act, start, type Board, type Action, type Match } from "./game.ts";
+import {
+  act,
+  start,
+  automate,
+  fromDeal,
+  type Board,
+  type Action,
+  type Match,
+} from "./game.ts";
 import { cities } from "./data.ts";
 
 function id() {
@@ -23,15 +31,18 @@ const key = "dx1-" + (phone ? "spy" : "board") + room;
 const identity = phone ? storage.getItem(key + "-id") || id() : "";
 if (phone) storage.setItem(key + "-id", identity);
 let pair = sessionStorage.getItem("dx-pair");
-const saved = storage.getItem(key);
-let match: Match | null = phone && saved ? JSON.parse(saved) : null;
+const autoKey = key + "-auto";
+let auto = !phone && !!storage.getItem(autoKey);
+const saved = storage.getItem(auto ? autoKey : key);
+let match: Match | null = (phone || auto) && saved ? JSON.parse(saved) : null;
 let board: Board =
   match?.board ||
   (!phone && saved ? JSON.parse(saved) : start(cities.length).board);
 let state = {
   board,
   secret: match?.secret ?? null,
-  online: false,
+  auto,
+  online: auto,
   ready: false,
   status: "Connecting",
   paired: !!pair,
@@ -39,6 +50,7 @@ let state = {
 let publish = (_v: typeof state) => {};
 function update(status: string, online = false, ready = state.ready) {
   state = {
+    auto,
     board,
     secret: match?.secret ?? null,
     status,
@@ -51,7 +63,7 @@ function update(status: string, online = false, ready = state.ready) {
 function adopt(m: Match) {
   match = m;
   board = m.board;
-  storage.setItem(key, JSON.stringify(m));
+  storage.setItem(auto ? autoKey : key, JSON.stringify(m));
 }
 if (!phone) storage.setItem(key, JSON.stringify(board));
 let peer: Peer | undefined, channel: DataConnection | undefined;
@@ -67,8 +79,23 @@ function synced() {
   update("Connected", true, true);
   if (phone) send({ kind: "snapshot", board });
 }
+export function startAuto() {
+  if (phone || auto || pair || board.rev !== 0) return;
+  auto = true;
+  const old = peer;
+  peer = undefined;
+  channel = undefined;
+  old?.destroy();
+  adopt(automate(fromDeal(cities.length, board)));
+  synced();
+}
 export function post(action: Action) {
   if (!state.online) return;
+  if (auto && match) {
+    adopt(automate(act(match, action, "board")));
+    synced();
+    return;
+  }
   if (!phone) send({ kind: "action", rev: board.rev, action });
   else if (match) {
     adopt(act(match, action, "phone"));
@@ -76,6 +103,7 @@ export function post(action: Action) {
   }
 }
 export function reset() {
+  sessionStorage.removeItem(autoKey);
   sessionStorage.removeItem("dx-room");
   sessionStorage.removeItem("dx-pair");
   sessionStorage.removeItem(key);
@@ -135,18 +163,10 @@ function connect(c: DataConnection) {
       }
       if (msg.kind === "welcome") {
         if (!match) {
-          const m = start(cities.length);
           // Both screens show the same opening deal. Future draws stay on the phone.
           const seed = msg.board;
           if (seed.rev !== 0) return;
-          m.remaining = [...m.remaining, ...m.board.cities].filter(
-            (i) => !seed.cities.includes(i),
-          );
-          m.deck = [...m.deck, ...m.board.hand].filter(
-            (i) => !seed.hand.includes(i),
-          );
-          m.board = seed;
-          adopt(m);
+          adopt(fromDeal(cities.length, seed));
         }
         synced();
       } else if (msg.kind === "action" && match && state.online) {
@@ -214,6 +234,7 @@ function init() {
   });
 }
 function tick() {
+  if (auto) return;
   const t = Date.now();
   if (channel && t - last > 13000) drop();
   if (channel?.open) {
@@ -240,7 +261,7 @@ export function useLink() {
   const [view, set] = useState(state);
   useEffect(() => {
     publish = set;
-    if (!running) {
+    if (!running && !auto) {
       running = true;
       init();
       setInterval(tick, 2000);

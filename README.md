@@ -6,6 +6,8 @@ An unofficial UK cities adaptation for a group of detectives, one spy and two sc
 
 ## At the table
 
+For one-screen play select **Automated spy** beside the QR code. Each round the browser picks one of the six cities at random and displays answers as cards are played. Use **Played** to review earlier answers. **New game** → **Back to setup** returns to phone pairing.
+
 1. Open the board in a browser. The spy scans its QR code with a phone. Select the code to enlarge it or copy the link.
 2. The spy privately picks one of six cities and locks it in. Detectives take turns clockwise, starting to the spy's left.
 3. Choose one of four face-up cards. For a choice card, select just one station or direction. Play the card. The spy reads the displayed answer aloud and taps **Answered**.
@@ -15,7 +17,7 @@ An unofficial UK cities adaptation for a group of detectives, one spy and two sc
 
 ## Pairing and privacy
 
-Keep both original tabs available. The board keeps its public state in session storage. The spy phone holds the private game in local browser storage for recovery after a refresh. Use the same browser to reconnect. Only the spy should open the pairing link. Resetting the board creates a fresh room. The site does not require a login.
+In automated mode the entire game is stored in the board tab's session storage. In phone mode keep both original tabs available. The board keeps its public state in session storage. The spy phone holds the private game in local browser storage for recovery after a refresh. Use the same browser to reconnect. Only the spy should open the pairing link. Resetting the board creates a fresh room. The site does not require a login.
 
 The two browsers connect using PeerJS Cloud for signalling and WebRTC for play. Static hosting and an internet connection are needed, but no dedicated game service. Restrictive networks may block WebRTC. The site makes no live census or rail queries. The destination and future draws are kept off the shared screen until needed. Treat the pairing link like an invitation, not a public address.
 

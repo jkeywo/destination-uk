@@ -1,9 +1,31 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { start, act, questions } from "../src/game.ts";
+import { start, act, questions, automate, fromDeal } from "../src/game.ts";
 import { cities, answer } from "../src/data.ts";
 const phone = (m, type, city) => act(m, { type, city }, "phone");
 const doBoard = (m, type, city) => act(m, { type, city }, "board");
+test("automated spy keeps the opening deal, answers, and chooses each new round", () => {
+  const original = start(76).board;
+  let m = automate(fromDeal(76, original));
+  assert.deepEqual(m.board.hand, original.hand);
+  assert.deepEqual(m.board.cities, original.cities);
+  const seen = new Set();
+  for (let i = 0; i < 3; i++) {
+    assert.ok(m.board.cities.includes(m.secret));
+    assert.ok(!seen.has(m.secret));
+    seen.add(m.secret);
+    const target = m.secret;
+    m = automate(ask(m));
+    assert.equal(m.board.phase, "eliminate");
+    assert.equal(m.secret, target);
+    m = automate(doBoard(m, "arrest", target));
+    if (i < 2) m = automate(doBoard(m, "next"));
+  }
+  assert.equal(m.board.result.champion, "Detectives");
+  m = automate(doBoard(m, "again"));
+  assert.ok(m.board.cities.includes(m.secret));
+  assert.equal(m.board.phase, "question");
+});
 function ask(m) {
   const card = m.board.hand[0];
   return act(

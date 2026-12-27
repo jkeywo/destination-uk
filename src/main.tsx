@@ -42,7 +42,7 @@ import {
   History,
 } from "lucide-react";
 import { questions, wording, type Board, type Side } from "./game.ts";
-import { phone, post, url, reset, useLink } from "./link.ts";
+import { phone, post, url, reset, useLink, startAuto } from "./link.ts";
 import { cities, answer } from "./data.ts";
 import Poster from "./Poster.tsx";
 
@@ -285,13 +285,20 @@ function Title({
     </div>
   );
 }
-function Log({ b }: { b: Board }) {
+function Log({ b, secret }: { b: Board; secret: number | null }) {
   return (
     <div className="log">
       {b.played.map(({ card, option }, i) => (
         <div key={i}>
           <small>{num(i + 1)}</small>
-          {wording(card, option)}
+          <span>
+            {wording(card, option)}
+            {secret !== null && (
+              <strong className="reply">
+                {answer(cities[secret], card, option)}
+              </strong>
+            )}
+          </span>
         </div>
       ))}
     </div>
@@ -324,13 +331,22 @@ function Sidebar({ link, show }: { link: Link; show: (m: Mode) => void }) {
               ? "Awaiting spy"
               : status}
         </div>
+        {!paired && (
+          <button className="primary auto" onClick={startAuto}>
+            Automated spy <ArrowRight />
+          </button>
+        )}
       </aside>
     );
   return (
-    <aside className="panel live">
+    <aside
+      className={
+        "panel live" + (link.auto && last && !result ? " automated" : "")
+      }
+    >
       <div className="connection connected">
         <i />
-        Spy connected
+        {link.auto ? "Automated spy" : "Spy connected"}
       </div>
       {result ? (
         <>
@@ -381,6 +397,11 @@ function Sidebar({ link, show }: { link: Link; show: (m: Mode) => void }) {
               </>
             )}
             {last && <p>{wording(last.card, last.option)}</p>}
+            {last && link.auto && link.secret !== null && (
+              <strong className={"reply" + (last.card === 15 ? " long" : "")}>
+                {answer(cities[link.secret], last.card, last.option)}
+              </strong>
+            )}
           </div>
           {last && (
             <button className="secondary" onClick={() => show({ type: "log" })}>
@@ -501,7 +522,7 @@ function Main({ link }: { link: Link }) {
               <RotateCcw className="big" />
               <h2>New game?</h2>
               <button className="danger" onClick={reset}>
-                Reset &amp; pair again
+                {link.auto ? "Back to setup" : "Reset & pair again"}
               </button>
               <button className="secondary" onClick={close}>
                 Cancel
@@ -517,7 +538,7 @@ function Main({ link }: { link: Link }) {
           {modal.type === "log" && (
             <>
               <h2>Played cards</h2>
-              <Log b={b} />
+              <Log b={b} secret={link.auto ? link.secret : null} />
             </>
           )}
           {modal.type === "card" && <Prompt id={modal.id} close={close} />}

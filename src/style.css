@@ -794,3 +794,50 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+.pairing:has(.auto) {
+  gap: clamp(7px, 1.3vh, 15px);
+}
+.pairing:has(.auto) .qrbutton {
+  width: min(82%, 21vh, 250px);
+}
+.auto.primary {
+  min-height: 40px;
+  padding: 7px;
+  font-size: 15px;
+}
+.auto svg {
+  width: 18px;
+  height: 18px;
+}
+.reply {
+  display: block;
+  color: var(--gold);
+  margin-top: 4px;
+}
+.automated .turn {
+  gap: 9px;
+}
+.automated .big {
+  display: none;
+}
+.automated .reply {
+  font-size: clamp(20px, 1.75vw, 30px);
+  line-height: 1.16;
+}
+.automated .reply.long {
+  font-size: clamp(15px, 1.22vw, 21px);
+  line-height: 1.28;
+}
+.automated .turn p {
+  font-size: clamp(15px, 1.2vw, 20px);
+}
+@media (max-width: 760px) {
+  .pairing:has(.auto) .qrbutton {
+    width: 120px;
+    grid-row: 1/4;
+  }
+  .pairing .auto {
+    grid-column: 2;
+    font-size: 14px;
+  }
+}

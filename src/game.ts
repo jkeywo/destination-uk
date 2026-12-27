@@ -100,7 +100,30 @@ export function start(size: number, rev = 0): Match {
   };
   return { board, secret: null, deck, remaining };
 }
-// The spy device is the sole writer. Rejected commands leave even the revision unchanged.
+export function fromDeal(size: number, board: Board): Match {
+  return {
+    board,
+    secret: null,
+    remaining: shuffled(size).filter((i) => !board.cities.includes(i)),
+    deck: shuffled(questions.length).filter((i) => !board.hand.includes(i)),
+  };
+}
+
+export function automate(m: Match): Match {
+  const b = m.board;
+  if (b.phase === "choose")
+    return act(
+      m,
+      {
+        type: "choose",
+        city: b.cities[Math.floor(Math.random() * b.cities.length)],
+      },
+      "phone",
+    );
+  if (b.phase === "answer") return act(m, { type: "answered" }, "phone");
+  return m;
+}
+// Rejected commands leave even the revision unchanged.
 export function act(prev: Match, a: Action, source: "phone" | "board"): Match {
   if (
     !a ||

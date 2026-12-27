@@ -43,6 +43,26 @@ try {
   await board.waitForTimeout(600);
   console.log("board", await layout(board));
   await shot(board, "board");
+  await button(board, "Automated spy");
+  await board.locator(".clue:enabled").first().click();
+  if (await board.locator(".options").count())
+    await board.locator(".options button").first().click();
+  await button(board, "Play card");
+  await board.locator(".reply").waitFor();
+  const reply = await board.locator(".reply").innerText();
+  assert.ok(reply.length);
+  await board.reload();
+  assert.equal(await board.locator(".reply").innerText(), reply);
+  await board.locator(".place").first().click();
+  await button(board, "Arrest");
+  await button(board, "Next round");
+  await board.locator(".clue:enabled").first().waitFor();
+  await button(board, "New game");
+  await button(board, "Back to setup");
+  await board.locator(".qr").waitFor();
+  console.log(
+    "Automated spy, public answer, reload, next round and reset passed",
+  );
   const img = PNG.sync.read(
     Buffer.from(
       (await board.locator(".qr").getAttribute("src")).split(",")[1],
