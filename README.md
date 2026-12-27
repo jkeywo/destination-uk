@@ -10,10 +10,10 @@ For one-screen play select **Automated spy** beside the QR code. Each round the 
 
 1. Open the board in a browser. The spy scans its QR code with a phone. Select the code to enlarge it or copy the link.
 2. The spy privately picks one of six cities and locks it in. Detectives take turns clockwise, starting to the spy's left.
-3. Choose one of three face-up cards. For a choice card, select just one station or direction. Play the card. The spy reads the displayed answer aloud and taps **Answered**.
-4. Select a city and eliminate it. Eliminating the destination gives the spy the round. Otherwise the next detective plays. Before each new turn, put the unplayed cards at the bottom of the deck and deal three cards, or as many as remain.
+3. Shuffle the 16 cards into four packs of four at the start of the game. Choose one card from the current pack. For a choice card, select just one station or direction. Play the card. The spy reads the displayed answer aloud and taps **Answered**.
+4. Select a city and eliminate it. Eliminating the destination gives the spy the round. Otherwise the next detective plays. After each question, discard the played card and move to the next pack. Each pack returns with its remaining cards after the other three packs have been used.
 5. Detectives can select a city and attempt an arrest at any time after the choice is locked. A correct arrest wins the round. An incorrect arrest gives it to the spy. With one city left, arrest it to finish the round.
-6. The next round starts with six fresh cities and the next detective after the last card player. Seating order is managed at the table. Redraw the hand for the new round in the same way. First to three wins. Once the last of the 16 cards has been played, detectives get a final arrest and must secure their third win with it, or the spy wins the match.
+6. The next round starts with six fresh cities and the next detective after the last card player. Seating order is managed at the table. Continue the pack rotation across rounds. An arrest without a question keeps the same pack. First to three wins. Once the last of the 16 cards has been played, detectives get a final arrest and must secure their third win with it, or the spy wins the match.
 
 ## Pairing and privacy
 

@@ -92,11 +92,11 @@ test("nearest city reveals only its initial across the full deck", () => {
     assert.match(source(city, 8), /#geography$/);
   }
 });
-test("three shared cards redraw after elimination and on a new round", () => {
+test("rotate after a question but keep the pack after a direct arrest", () => {
   let m = start(76),
     [secret, other] = m.board.cities;
-  assert.equal(m.board.hand.length, 3);
-  assert.equal(m.deck.length, 13);
+  assert.equal(m.board.hand.length, 4);
+  assert.equal(m.deck.length, 12);
   const opening = m.board.hand;
   const stock = m.deck;
   assert.equal(doBoard(m, "choose", secret), m);
@@ -115,15 +115,15 @@ test("three shared cards redraw after elimination and on a new round", () => {
   m = phone(m, "answered");
   assert.deepEqual(m.board.hand, opening.slice(1));
   m = doBoard(m, "eliminate", other);
-  assert.deepEqual(m.board.hand, stock.slice(0, 3));
-  assert.deepEqual(m.deck.slice(-2), opening.slice(1));
-  assert.equal(m.board.stock, 12);
+  assert.deepEqual(m.board.hand, stock.slice(0, 4));
+  assert.deepEqual(m.deck.slice(-3), opening.slice(1));
+  assert.equal(m.board.stock, 11);
   assert.equal(doBoard(m, "arrest", other), m);
   m = doBoard(m, "arrest", secret);
   assert.equal(m.board.score.Detectives, 1);
   assert.equal(doBoard(m, "arrest", secret), m);
   const next = doBoard(m, "next");
-  assert.deepEqual(next.board.hand, stock.slice(3, 6));
+  assert.deepEqual(next.board.hand, stock.slice(0, 4));
   assert.ok(!next.board.cities.some((c) => m.board.cities.includes(c)));
   assert.equal(next.secret, null);
 });
@@ -140,18 +140,21 @@ test("spy wins via elimination, wrong arrest and mid-question arrest", () => {
   assert.equal(m.board.result.champion, "Spy");
   assert.equal(doBoard(m, "next"), m);
   m = doBoard(m, "again");
-  assert.equal(m.board.stock, 13);
+  assert.equal(m.board.stock, 12);
   assert.equal(m.remaining.length, 70);
 });
 for (const earlier of [1, 2])
   test("last card with " + earlier + " previous detective wins", () => {
     let m = start(76);
     const seen = new Set();
+    const packs = [m.board.hand, m.deck.slice(0, 4), m.deck.slice(4, 8), m.deck.slice(8)];
     for (let i = 0; i < 4; i++) {
       const [target, ...rest] = m.board.cities;
       m = phone(m, "choose", target);
       for (let k = 0; k < 4; k++) {
-        assert.equal(m.board.hand.length, Math.min(3, 16 - seen.size));
+        assert.equal(m.board.hand.length, 4 - i);
+        assert.deepEqual(m.board.hand, packs[k].slice(i));
+        assert.equal(m.board.stock + m.board.hand.length, 16 - seen.size);
         assert.ok(m.board.hand.every((card) => !seen.has(card)));
         seen.add(m.board.hand[0]);
         m = phone(ask(m), "answered");

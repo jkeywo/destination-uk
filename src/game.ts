@@ -83,7 +83,8 @@ function shuffled(size: number) {
   }
   return list;
 }
-export const handSize = 3;
+const packCount = 4;
+export const handSize = questions.length / packCount;
 export function start(size: number, rev = 0): Match {
   const remaining = shuffled(size),
     deck = shuffled(questions.length);
@@ -133,9 +134,11 @@ export function act(prev: Match, a: Action, source: "phone" | "board"): Match {
     return prev;
   const m = structuredClone(prev),
     b = m.board;
-  function redraw() {
+  function rotatePacks() {
+    // Keep the other packs in order. The next pack is always one of
+    // the largest, since each visit removes exactly one card.
     m.deck.push(...b.hand);
-    b.hand = m.deck.splice(0, handSize);
+    b.hand = m.deck.splice(0, Math.ceil(m.deck.length / packCount));
     b.stock = m.deck.length;
   }
   if (a.type === "again" && b.result?.champion)
@@ -145,7 +148,6 @@ export function act(prev: Match, a: Action, source: "phone" | "board"): Match {
     b.cities = m.remaining.splice(0, 6);
     b.out = [];
     b.played = [];
-    redraw();
     delete b.result;
     m.secret = null;
     b.phase = "choose";
@@ -179,8 +181,10 @@ export function act(prev: Match, a: Action, source: "phone" | "board"): Match {
     if (a.type === "eliminate" && a.city !== m.secret) {
       b.out.push(a.city);
       b.phase = b.out.length === 5 ? "arrest" : "question";
-      if (b.phase === "question") redraw();
+      if (b.phase === "question") rotatePacks();
     } else {
+      // Arresting without playing a card leaves the current pack intact.
+      if (b.phase !== "question") rotatePacks();
       const winner: Side =
         a.type === "arrest" && a.city === m.secret ? "Detectives" : "Spy";
       b.score[winner]++;
