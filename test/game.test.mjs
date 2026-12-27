@@ -145,7 +145,8 @@ for (const earlier of [1, 2])
     assert.equal(seen.size, 16);
     assert.equal(m.board.result.champion, earlier === 2 ? "Detectives" : "Spy");
   });
-test("scales separate nearby city counts and include ancient universities", () => {
+test("scales separate nearby city counts and use recorded university years", () => {
+  for (const c of cities) assert.match(c.university, /^(?:None|\d{4})$/);
   assert.deepEqual(
     quartiles([30, 10, 20, 0]).map((t) => t.value),
     [7.5, 15, 22.5],
@@ -163,7 +164,7 @@ test("scales separate nearby city counts and include ancient universities", () =
       cities.find((c) => c.name === "Oxford"),
       13,
     ),
-    "Ancient",
+    "1096",
   );
   assert.equal(
     answer(

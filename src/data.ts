@@ -64,8 +64,7 @@ export const scales: Partial<Record<number, ReturnType<typeof scale>>> = {
   ),
   10: scale(fromLondon, (n) => Math.round(n) + " mi"),
   13: scale(
-    (c) =>
-      c.university === "Ancient" ? 1800 : Math.max(1800, Number(c.university)),
+    (c) => Number(c.university),
     (n) => String(Math.round(n)),
   ),
 };
@@ -103,6 +102,7 @@ export function source(c: City, id: number): string {
     case 12:
       return "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums";
     case 13:
+      if (c.name === "Oxford") return "https://www.ox.ac.uk/about/the-university/history";
       return c.university === "None"
         ? "https://www.universitiesuk.ac.uk/about-us/our-members"
         : "https://en.wikipedia.org/wiki/List_of_universities_in_the_United_Kingdom_by_date_of_foundation";
