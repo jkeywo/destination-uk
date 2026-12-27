@@ -76,6 +76,22 @@ test("76 distinct destinations and complete answers", () => {
   assert.equal(answer(b, 4, "Euston"), "Yes");
   assert.equal(answer(b, 4, "Victoria"), "No");
 });
+test("nearest city reveals only its initial across the full deck", () => {
+  assert.equal(scales[8], undefined);
+  for (const city of cities) assert.match(answer(city, 8), /^[A-Z]$/);
+  for (const [name, initial] of [
+    ["York", "R"],
+    ["Bristol", "B"],
+    ["Belfast", "L"],
+    ["Glasgow", "S"],
+    ["Greater London", "C"],
+    ["City of London", "G"],
+  ]) {
+    const city = cities.find((c) => c.name === name);
+    assert.equal(answer({ ...city }, 8), initial, name);
+    assert.match(source(city, 8), /#geography$/);
+  }
+});
 test("private choice, four shared cards and delayed replacement", () => {
   let m = start(76),
     [secret, other] = m.board.cities;

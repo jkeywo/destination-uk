@@ -58,10 +58,6 @@ export const scales: Partial<Record<number, ReturnType<typeof scale>>> = {
   ),
   3: scale((c) => c.age),
   6: scale(nearby),
-  8: scale(
-    (c) => c.elevation,
-    (n) => Math.round(n) + " m",
-  ),
   10: scale(fromLondon, (n) => Math.round(n) + " mi"),
   13: scale((c) => Number(c.university)),
 };
@@ -85,13 +81,12 @@ export function source(c: City, id: number): string {
       return notes + "#rail";
     case 5:
     case 6:
+    case 8:
     case 9:
     case 10:
       return notes + "#geography";
     case 7:
       return "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/";
-    case 8:
-      return "https://www.geonames.org/export/";
     case 11:
       return c.name === "Greater London"
         ? "https://en.wikipedia.org/wiki/Greater_London"
@@ -140,7 +135,11 @@ export function answer(a: City, id: number, option = ""): string {
     case 7:
       return yes(a.coast <= 10);
     case 8:
-      return round(a.elevation, 5) + " m";
+      return cities
+        .filter((other) => other.code !== a.code)
+        .reduce((best, other) =>
+          miles(a, other) < miles(a, best) ? other : best,
+        ).name[0];
     case 9:
       return yes(
         (

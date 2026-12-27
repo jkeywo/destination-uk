@@ -56,7 +56,7 @@ export const questions = [
   { q: `How many other cities are within ${cityRadiusMiles} miles?` },
   { q: "Is the coast within 10 miles?" },
   {
-    q: "How high is the city centre above sea level?",
+    q: "What is the first letter of the nearest other UK city?",
   },
   { q: "Is it north, south, east or west of Birmingham?", options: directions },
   { q: "How far is it from London?" },
