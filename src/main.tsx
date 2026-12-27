@@ -44,7 +44,7 @@ import {
 } from "lucide-react";
 import { questions, wording, type Board, type Side } from "./game.ts";
 import { phone, post, url, reset, useLink, startAuto } from "./link.ts";
-import { cities, answer } from "./data.ts";
+import { cities, answer, scales, source } from "./data.ts";
 
 import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/barlow-condensed/latin-800.css";
@@ -185,14 +185,29 @@ function Dialog({
     </dialog>
   );
 }
+function Citation({ city, id }: { city: number; id: number }) {
+  return (
+    <a
+      className="source"
+      href={source(cities[city], id)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Source{phone ? "" : " · spoiler"} ↗
+    </a>
+  );
+}
 function Scale({ id }: { id: number }) {
-  const ticks = questions[id].marks;
+  const ticks = scales[id];
   return ticks ? (
-    <div className="scale">
-      {ticks.map((t) => (
-        <span key={t}>{t}</span>
+    <span className="scale">
+      {ticks.map(({ percentile, label }) => (
+        <span key={percentile}>
+          <b>{percentile}th</b>
+          {label}
+        </span>
       ))}
-    </div>
+    </span>
   ) : null;
 }
 function Prompt({ id, close }: { id: number; close: () => void }) {
@@ -295,10 +310,14 @@ function Log({ b, secret }: { b: Board; secret: number | null }) {
           <small>{num(i + 1)}</small>
           <span>
             {wording(card, option)}
+            <Scale id={card} />
             {secret !== null && (
-              <strong className="reply">
-                {answer(cities[secret], card, option)}
-              </strong>
+              <>
+                <strong className="reply">
+                  {answer(cities[secret], card, option)}
+                </strong>
+                <Citation city={secret} id={card} />
+              </>
             )}
           </span>
         </div>
@@ -399,10 +418,14 @@ function Sidebar({ link, show }: { link: Link; show: (m: Mode) => void }) {
               </>
             )}
             {last && <p>{wording(last.card, last.option)}</p>}
+            {last && <Scale id={last.card} />}
             {last && link.auto && link.secret !== null && (
-              <strong className={"reply" + (last.card === 15 ? " long" : "")}>
-                {answer(cities[link.secret], last.card, last.option)}
-              </strong>
+              <>
+                <strong className={"reply" + (last.card === 15 ? " long" : "")}>
+                  {answer(cities[link.secret], last.card, last.option)}
+                </strong>
+                <Citation city={link.secret} id={last.card} />
+              </>
             )}
           </div>
           {last && (
@@ -651,11 +674,13 @@ function Spy({ link }: { link: Link }) {
                     {b.phase === "answer" ? "Question" : "Last question"}
                   </small>
                   <p>{wording(last.card, last.option)}</p>
+                  <Scale id={last.card} />
                   <strong className={last.card === 15 ? "fact" : ""}>
                     {hidden
                       ? "••••"
                       : answer(cities[secret], last.card, last.option)}
                   </strong>
+                  {!hidden && <Citation city={secret} id={last.card} />}
                   {b.phase === "answer" ? (
                     <button
                       className="primary"

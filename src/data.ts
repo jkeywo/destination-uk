@@ -1,4 +1,5 @@
 import entries from "./cities.json" with { type: "json" };
+import historySources from "./historySources.json" with { type: "json" };
 import { stations } from "./game.ts";
 export const cities = entries;
 export type City = (typeof cities)[number];
@@ -23,6 +24,98 @@ function miles(a: City, b: City) {
   );
 }
 const yes = (v: boolean) => (v ? "Yes" : "No");
+const nearby = (a: City) =>
+  cities.filter((b) => a !== b && miles(a, b) <= 25).length;
+const fromLondon = (a: City) => miles(a, capitalCities[0]);
+
+// Inclusive percentiles with linear interpolation, before display rounding.
+export function quartiles(values: number[]) {
+  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!sorted.length) throw new Error("No numeric answers");
+  return [25, 50, 75].map((percentile) => {
+    const rank = ((sorted.length - 1) * percentile) / 100;
+    const low = Math.floor(rank);
+    return {
+      percentile,
+      value:
+        sorted[low] + (rank - low) * (sorted[Math.ceil(rank)] - sorted[low]),
+    };
+  });
+}
+function scale(
+  measure: (city: City) => number,
+  format: (value: number) => string,
+) {
+  return quartiles(cities.map(measure)).map(({ percentile, value }) => ({
+    percentile,
+    label: format(value),
+  }));
+}
+export const scales: Partial<Record<number, ReturnType<typeof scale>>> = {
+  0: scale(
+    (c) => c.population,
+    (n) => Math.round(n / 1000) + "k",
+  ),
+  3: scale((c) => c.age, String),
+  6: scale(nearby, String),
+  8: scale(
+    (c) => c.elevation,
+    (n) => Math.round(n) + " m",
+  ),
+  10: scale(fromLondon, (n) => Math.round(n) + " mi"),
+  13: scale(
+    (c) =>
+      c.university === "Ancient" ? 1800 : Math.max(1800, Number(c.university)),
+    (n) => String(Math.round(n)),
+  ),
+};
+const notes = "https://github.com/jkeywo/destination-uk/blob/main/DATA.md";
+export function source(c: City, id: number): string {
+  switch (id) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+      if (c.nation === "SCT")
+        return id === 0
+          ? "https://www.nrscotland.gov.uk/publications/2022-census-geography-products/"
+          : "https://www.scotlandscensus.gov.uk/documents/2022-output-area-data/";
+      if (c.nation === "NIR")
+        return "https://www.nisra.gov.uk/publications/census-2021-main-statistics-settlements-and-wards-northern-ireland";
+      if (c.code === "E12000007" || c.code === "E09000001")
+        return "https://www.nomisweb.co.uk/sources/census_2021_bulk";
+      return "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/townsandcitiescharacteristicsofbuiltupareasenglandandwalescensus2021";
+    case 4:
+      return notes + "#rail";
+    case 5:
+    case 6:
+    case 9:
+    case 10:
+      return notes + "#geography";
+    case 7:
+      return "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/";
+    case 8:
+      return "https://www.geonames.org/export/";
+    case 11:
+      return c.name === "Greater London"
+        ? "https://en.wikipedia.org/wiki/Greater_London"
+        : "https://en.wikipedia.org/wiki/List_of_cities_in_the_United_Kingdom";
+    case 12:
+      return "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums";
+    case 13:
+      return c.university === "None"
+        ? "https://www.universitiesuk.ac.uk/about-us/our-members"
+        : "https://en.wikipedia.org/wiki/List_of_universities_in_the_United_Kingdom_by_date_of_foundation";
+    case 14:
+      return c.roman
+        ? "https://pleiades.stoa.org/places/" + c.roman
+        : "https://pleiades.stoa.org/downloads";
+    case 15:
+      return historySources[c.code as keyof typeof historySources];
+    default:
+      throw new Error("Unknown source");
+  }
+}
 function round(n: number, step: number) {
   return (Math.round(n / step) * step).toLocaleString("en-GB");
 }
@@ -46,7 +139,7 @@ export function answer(a: City, id: number, option = ""): string {
         .sort((x, y) => miles(a, x) - miles(a, y))[0]
         .name.replace("Greater ", "");
     case 6:
-      return String(cities.filter((b) => a !== b && miles(a, b) <= 25).length);
+      return String(nearby(a));
     case 7:
       return yes(a.coast <= 10);
     case 8:
@@ -63,7 +156,7 @@ export function answer(a: City, id: number, option = ""): string {
         )[option],
       );
     case 10: {
-      const d = miles(a, capitalCities[0]);
+      const d = fromLondon(a);
       return d > 0 && d < 2.5 ? "< 5 miles" : round(d, 5) + " miles";
     }
     case 11:

@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { start, act, questions, automate, fromDeal } from "../src/game.ts";
-import { cities, answer } from "../src/data.ts";
+import { cities, answer, source, quartiles, scales } from "../src/data.ts";
 const phone = (m, type, city) => act(m, { type, city }, "phone");
 const doBoard = (m, type, city) => act(m, { type, city }, "board");
 test("automated spy keeps the opening deal, answers, and chooses each new round", () => {
@@ -41,6 +41,9 @@ test("76 distinct destinations and complete answers", () => {
     assert.equal(new Set(cities.map((c) => c[k])).size, 76);
   for (const c of cities) {
     assert.ok(existsSync("public/cities/" + c.photo), c.name);
+    questions.forEach((_, i) =>
+      assert.ok(new URL(source(c, i)).protocol === "https:"),
+    );
     for (const key of [
       "home",
       "industry",
@@ -141,3 +144,31 @@ for (const earlier of [1, 2])
     assert.equal(seen.size, 16);
     assert.equal(m.board.result.champion, earlier === 2 ? "Detectives" : "Spy");
   });
+test("scales use interpolated quartiles including tied values and ancient universities", () => {
+  assert.deepEqual(
+    quartiles([30, 10, 20, 0]).map((t) => t.value),
+    [7.5, 15, 22.5],
+  );
+  assert.deepEqual(
+    scales[6].map((t) => t.label),
+    ["1", "2", "2"],
+  );
+  assert.deepEqual(
+    scales[13].map((t) => t.label),
+    ["1907", "1965", "1992"],
+  );
+  assert.equal(
+    answer(
+      cities.find((c) => c.name === "Oxford"),
+      13,
+    ),
+    "Ancient",
+  );
+  assert.equal(
+    answer(
+      cities.find((c) => c.name === "Cambridge"),
+      13,
+    ),
+    "1209",
+  );
+});

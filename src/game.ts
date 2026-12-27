@@ -43,28 +43,26 @@ export const stations = [
 ];
 export const directions = ["North", "South", "East", "West"];
 export const questions = [
-  { q: "What is the population?", marks: ["50k", "100k", "250k"] },
+  { q: "What is the population?" },
   { q: "What is the most common type of home?" },
   { q: "Which industry employs the most residents?" },
-  { q: "What is the median age?", marks: ["33", "37", "41"] },
+  { q: "What is the median age?" },
   {
     q: "Is there a direct train from a chosen London station?",
     options: stations,
   },
   { q: "Which UK capital is closest?" },
-  { q: "How many other cities are within 25 miles?", marks: ["1", "2", "3"] },
+  { q: "How many other cities are within 25 miles?" },
   { q: "Is the coast within 10 miles?" },
   {
     q: "How high is the city centre above sea level?",
-    marks: ["20 m", "40 m", "80 m"],
   },
   { q: "Is it north, south, east or west of Birmingham?", options: directions },
-  { q: "How far is it from London?", marks: ["75 mi", "150 mi", "225 mi"] },
+  { q: "How far is it from London?" },
   { q: "When did it gain city status?" },
   { q: "Has a Premier League match been played within 5 miles?" },
   {
     q: "When did its oldest university gain university status?",
-    marks: ["1800", "1945", "1992"],
   },
   { q: "Was there a Roman settlement or fort within 3 miles?" },
   { q: "What happened here in the past?" },

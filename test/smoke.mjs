@@ -42,18 +42,42 @@ try {
   await board.locator(".city-photo").first().waitFor();
   const photos = board.locator(".city-photo");
   assert.equal(await photos.count(), 6);
-  await photos.evaluateAll((images) => Promise.all(images.map((img) => img.decode())));
+  await photos.evaluateAll((images) =>
+    Promise.all(images.map((img) => img.decode())),
+  );
   await board.locator(".qr").waitFor();
   await board.evaluate(() => document.fonts.ready);
   await board.waitForTimeout(600);
   console.log("board", await layout(board));
   await shot(board, "board");
   await button(board, "Automated spy");
-  await board.locator(".clue:enabled").first().click();
+  const scaled = board.locator(".clue:enabled:has(.scale)");
+  const card = (await scaled.count())
+    ? scaled.first()
+    : board.locator(".clue:enabled").first();
+  const marks = await card.locator(".scale").allTextContents();
+  await card.click();
+  assert.deepEqual(
+    await board.locator("dialog .scale").allTextContents(),
+    marks,
+  );
   if (await board.locator(".options").count())
     await board.locator(".options button").first().click();
   await button(board, "Play card");
   await board.locator(".reply").waitFor();
+  assert.deepEqual(
+    await board.locator(".turn .scale").allTextContents(),
+    marks,
+  );
+  const citation = await board.locator(".turn .source").getAttribute("href");
+  assert.ok(citation.startsWith("https://"));
+  await board.getByRole("button", { name: /Played/ }).click();
+  assert.deepEqual(await board.locator(".log .scale").allTextContents(), marks);
+  assert.equal(
+    await board.locator(".log .source").getAttribute("href"),
+    citation,
+  );
+  await button(board, "Close");
   const reply = await board.locator(".reply").innerText();
   assert.ok(reply.length);
   await board.reload();
@@ -102,6 +126,11 @@ try {
     await board.locator(".options button").first().click();
   await button(board, "Play card");
   await phone.getByText("Answered", { exact: true }).waitFor();
+  await phone.locator(".source").waitFor();
+  assert.deepEqual(
+    await phone.locator(".scale").allTextContents(),
+    await board.locator(".turn .scale").allTextContents(),
+  );
   await shot(phone, "answer");
   await button(phone, "Answered");
   await board.getByText("Eliminate or arrest").waitFor();
