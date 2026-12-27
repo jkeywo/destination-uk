@@ -42,7 +42,7 @@ export const stations = [
   "Fenchurch Street",
 ];
 export const directions = ["North", "South", "East", "West"];
-export const cityRadiusMiles = 26;
+export const cityRadiusMiles = 30;
 export const questions = [
   { q: "What is the population?" },
   { q: "What is the most common type of home?" },

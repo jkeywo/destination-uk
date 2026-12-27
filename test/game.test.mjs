@@ -68,8 +68,8 @@ test("76 distinct destinations and complete answers", () => {
   const york = cities.find((c) => c.name === "York");
   assert.equal(answer(york, 0), "142,000");
   assert.equal(answer(york, 5), "Edinburgh");
-  assert.match(questions[6].q, /26 miles/);
-  assert.equal(answer(york, 6), "3");
+  assert.match(questions[6].q, /30 miles/);
+  assert.equal(answer(york, 6), "4");
   assert.equal(answer(york, 10), "175 miles");
   const b = cities.find((c) => c.name === "Birmingham");
   assert.equal(answer(b, 4, "Marylebone"), "Yes");
@@ -153,7 +153,7 @@ test("scales separate nearby city counts and use recorded university years", () 
   );
   assert.deepEqual(
     scales[6].map((t) => t.label),
-    ["1", "2", "3"],
+    ["1", "2", "3.25"],
   );
   assert.deepEqual(
     scales[13].map((t) => t.label),
