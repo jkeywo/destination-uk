@@ -203,7 +203,7 @@ function init() {
   const old = peer;
   peer = undefined;
   old?.destroy();
-  const p = new Peer(phone ? "" : address, { debug: 0 });
+  const p = new Peer(phone ? "spy-" + id() : address, { debug: 0 });
   peer = p;
   p.on("open", () => {
     if (peer === p) {
@@ -236,13 +236,13 @@ function init() {
 function tick() {
   if (auto) return;
   const t = Date.now();
-  if (channel && t - last > 13000) drop();
+  if (channel && t - last > (channel.open ? 13000 : 30000)) drop();
   if (channel?.open) {
     send({ kind: "ping" });
     return;
   }
   if (t < next || state.status === "In use") return;
-  if (!peer || peer.destroyed || (!peer.open && t - opened > 17000)) {
+  if (!peer || peer.destroyed || (!peer.open && t - opened > 45000)) {
     init();
     return;
   }
