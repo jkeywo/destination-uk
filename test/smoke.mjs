@@ -77,8 +77,9 @@ try {
   console.log("board", await layout(board));
   await shot(board, "board");
   await button(board, "Automated spy");
-  await board.getByText("12 in deck").waitFor();
+  await board.getByText("16 remaining").waitFor();
   assert.equal(await board.locator(".clue:enabled").count(), 4);
+  const firstPack = await board.locator(".clue strong").allTextContents();
   const scaled = board.locator(".clue:enabled:has(.scale)");
   const card = (await scaled.count())
     ? scaled.first()
@@ -110,10 +111,26 @@ try {
   assert.ok(reply.length);
   await board.reload();
   assert.equal(await board.locator(".reply").innerText(), reply);
+  await board.getByText("15 remaining").waitFor();
+  const actionBox = board.locator(".city-action");
+  await actionBox.waitFor();
+  assert.equal((await actionBox.innerText()).trim().toLowerCase(), "eliminate or arrest");
+  const replyBox = await board.locator(".reply").boundingBox();
+  assert.ok((await actionBox.boundingBox()).y >= replyBox.y + replyBox.height);
+  assert.equal(await board.locator(".clue:visible").count(), 0);
   await board.locator(".place").first().click();
-  await button(board, "Arrest");
-  await button(board, "Next round");
-  await board.locator(".clue:enabled").first().waitFor();
+  await button(board, "Eliminate");
+  const nextRound = board.getByRole("button", { name: "Next round" });
+  await nextRound.or(board.locator(".clue:enabled").first()).waitFor();
+  if (await nextRound.isVisible()) await nextRound.click();
+  await board.locator(".clue:enabled").nth(3).waitFor();
+  const secondPack = await board.locator(".clue:enabled strong").allTextContents();
+  assert.equal(secondPack.length, 4);
+  await board.getByText("15 remaining").waitFor();
+  assert.ok(secondPack.every((q) => !firstPack.includes(q)));
+  await board.locator(".clue:enabled").first().click();
+  await board.locator("dialog").waitFor();
+  await button(board, "Close");
   await button(board, "New game");
   await button(board, "Back to setup");
   await board.locator(".qr").waitFor();
@@ -166,7 +183,8 @@ try {
   await board.getByText("Eliminate or arrest").waitFor();
   await board.locator(".place").nth(2).click();
   await button(board, "Eliminate");
-  await board.getByText("11 in deck").waitFor();
+  await board.locator(".clue:enabled").nth(3).waitFor();
+  await board.getByText("15 remaining").waitFor();
   if (process.env.LOCAL_SIGNAL) {
     const id = "dx1-" + link.split("#spy=")[1];
     const original = sockets.get(id);
@@ -202,7 +220,7 @@ try {
   await board.reload();
   await board.getByText("Spy connected").waitFor();
   assert.equal(await board.locator(".out").count(), 1);
-  await board.getByText("11 in deck").waitFor();
+  await board.getByText("15 remaining").waitFor();
   await board.locator(".place").first().click();
   await button(board, "Arrest");
   await board.getByText("Next round").waitFor();

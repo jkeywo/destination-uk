@@ -401,7 +401,7 @@ function Sidebar({ link, show }: { link: Link; show: (m: Mode) => void }) {
                 <Radio className="big" />
                 <h2>Spy answering</h2>
               </>
-            ) : b.phase === "eliminate" ? (
+            ) : b.phase === "eliminate" ? link.auto ? null : (
               <>
                 <MapPin className="big" />
                 <h2>Eliminate or arrest</h2>
@@ -428,6 +428,11 @@ function Sidebar({ link, show }: { link: Link; show: (m: Mode) => void }) {
               </>
             )}
           </div>
+          {link.auto && b.phase === "eliminate" && (
+            <h2 className="city-action">
+              <MapPin /> Eliminate or Arrest
+            </h2>
+          )}
           {last && (
             <button className="secondary" onClick={() => show({ type: "log" })}>
               <History />
@@ -515,14 +520,14 @@ function Main({ link }: { link: Link }) {
           trailing={
             <small className="stock">
               <Layers />
-              {b.stock} in deck
+              {b.stock + b.hand.length} remaining
             </small>
           }
         >
           Informant cards
         </Title>
         <div className="hand">
-          {Array.from({ length: handSize }, (_, slot) => {
+          {(b.phase === "choose" || b.phase === "question") && Array.from({ length: handSize }, (_, slot) => {
             const id = b.hand[slot];
             if (id === undefined)
               return (
