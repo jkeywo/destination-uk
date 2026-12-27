@@ -1,4 +1,4 @@
-# Destination X · United Kingdom
+# Destination UK
 
 [Play on GitHub Pages](https://jkeywo.github.io/destination-uk/)
 

@@ -38,6 +38,17 @@ const layout = async (p) =>
   ]);
 try {
   await board.goto(base);
+  assert.equal(await board.title(), "Destination UK");
+  await board.locator(".city-photo").first().waitFor();
+  assert.equal(
+    await board
+      .locator(".city-photo")
+      .evaluateAll(
+        (photos) =>
+          photos.filter((img) => img.complete && img.naturalWidth > 0).length,
+      ),
+    6,
+  );
   await board.locator(".qr").waitFor();
   await board.evaluate(() => document.fonts.ready);
   await board.waitForTimeout(600);

@@ -127,22 +127,7 @@ header {
   transform: skew(-10deg);
   margin-left: -0.08em;
 }
-.brand small {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--gold);
-  font-size: clamp(9px, 0.76vw, 13px);
-  letter-spacing: 0.22em;
-  margin-top: 5px;
-}
-.brand small:before,
-.brand small:after {
-  content: "";
-  flex: 1;
-  height: 2px;
-  border-block: 1px solid;
-}
+
 .scores {
   gap: clamp(14px, 2.5vw, 42px);
 }
@@ -237,7 +222,11 @@ header {
     0 8px 14px #001d212e;
   animation: deal 0.4s ease-out;
 }
-.place svg {
+.place .city-photo {
+  object-fit: cover;
+  display: block;
+  min-height: 0;
+  filter: saturate(0.84) contrast(1.04);
   width: 100%;
   height: clamp(79px, 13.5vh, 161px);
   border-radius: 3px;
@@ -572,9 +561,8 @@ dialog::backdrop {
   grid-template-columns: 1fr 1fr;
   margin: 23px 0;
 }
-.spy .place svg {
-  height: auto;
-  aspect-ratio: 2;
+.spy .place .city-photo {
+  height: clamp(70px, 24vw, 132px);
 }
 .spy .placename {
   font-size: 22px;
@@ -661,7 +649,7 @@ dialog::backdrop {
   .sectiontitle {
     margin: 12px 0 10px;
   }
-  .place svg {
+  .place .city-photo {
     height: 12.5vh;
   }
   .placename {
@@ -682,9 +670,8 @@ dialog::backdrop {
   .layout {
     grid-template-columns: 1fr 205px;
   }
-  .place svg {
-    height: auto;
-    aspect-ratio: 2;
+  .place .city-photo {
+    height: clamp(64px, 17vw, 110px);
   }
   .clue {
     min-height: 165px;
@@ -781,9 +768,7 @@ dialog::backdrop {
   .brand h1 {
     font-size: 27px;
   }
-  .brand small {
-    font-size: 8px;
-  }
+
   .sectiontitle h2 {
     font-size: 20px;
   }
@@ -839,5 +824,24 @@ dialog::backdrop {
   .pairing .auto {
     grid-column: 2;
     font-size: 14px;
+  }
+}
+
+.tools a {
+  color: inherit;
+}
+@media (max-width: 440px) {
+  .tools {
+    gap: 5px;
+  }
+  .tools .square {
+    width: 31px;
+    height: 31px;
+  }
+  .brand h1 {
+    font-size: 25px;
+  }
+  .brand svg {
+    width: 33px;
   }
 }

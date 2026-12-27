@@ -36,6 +36,7 @@ import {
   Target,
   Smartphone,
   Layers,
+  Camera,
   MapPin,
   ZoomIn,
   WifiOff,
@@ -44,7 +45,6 @@ import {
 import { questions, wording, type Board, type Side } from "./game.ts";
 import { phone, post, url, reset, useLink, startAuto } from "./link.ts";
 import { cities, answer } from "./data.ts";
-import Poster from "./Poster.tsx";
 
 import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/barlow-condensed/latin-800.css";
@@ -98,9 +98,8 @@ function Brand() {
       </svg>
       <div>
         <h1>
-          Destination <em>X</em>
+          Destination <em>UK</em>
         </h1>
-        <small>United Kingdom</small>
       </div>
     </div>
   );
@@ -232,16 +231,14 @@ function Prompt({ id, close }: { id: number; close: () => void }) {
     </>
   );
 }
-function PosterCard({
+function CityCard({
   index,
   b,
-  slot,
   onClick,
   disabled = false,
 }: {
   index: number;
   b: Board;
-  slot: number;
   onClick?: () => void;
   disabled?: boolean;
 }) {
@@ -258,13 +255,18 @@ function PosterCard({
       disabled={disabled || out || !onClick}
       onClick={onClick}
     >
-      <Poster city={city} slot={slot} />
+      <img
+        className="city-photo"
+        alt=""
+        src={`./cities/${city.photo}`}
+        style={{ objectPosition: `50% ${city.focus}%` }}
+      />
       <div className="placename" data-long={city.name.length > 14}>
         {city.name}
       </div>
       {(out || wrong || found) && (
         <div className="stamp">
-          {found ? "Destination X" : wrong ? "Missed" : "Eliminated"}
+          {found ? "Located" : wrong ? "Missed" : "Eliminated"}
         </div>
       )}
     </button>
@@ -431,6 +433,16 @@ function Main({ link }: { link: Link }) {
         <Brand />
         <Score b={b} />
         <div className="tools">
+          <a
+            aria-label="Photo credits"
+            title="Photo credits"
+            className="square"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="./photos.html"
+          >
+            <Camera />
+          </a>
           <button
             aria-label="New game"
             title="New game"
@@ -461,12 +473,12 @@ function Main({ link }: { link: Link }) {
         </Title>
         <div className="layout">
           <div className="places">
-            {b.cities.map((index, i) => (
-              <PosterCard
+            {b.cities.map((index) => (
+              <CityCard
                 key={index}
                 index={index}
                 b={b}
-                slot={i}
+
                 disabled={!online || b.phase === "choose" || !!b.result}
                 onClick={() => show({ type: "city", id: index })}
               />
@@ -607,12 +619,12 @@ function Spy({ link }: { link: Link }) {
           </Title>
           {secret === null ? (
             <div className="places">
-              {b.cities.map((index, i) => (
-                <PosterCard
+              {b.cities.map((index) => (
+                <CityCard
                   key={index}
                   index={index}
                   b={b}
-                  slot={i}
+
                   onClick={() => select(index)}
                 />
               ))}

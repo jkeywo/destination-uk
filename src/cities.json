@@ -17,7 +17,8 @@
     "university": "1963",
     "rail": "K",
     "history": "A Viking army captured this city in 866.",
-    "art": "minster"
+    "focus": 32,
+    "photo": "E63000615.jpg"
   },
   {
     "name": "Wrexham",
@@ -37,7 +38,8 @@
     "university": "None",
     "rail": "E",
     "history": "In 1876 a meeting at a local hotel founded the Football Association of Wales.",
-    "art": "mill"
+    "focus": 39,
+    "photo": "W45000151.jpg"
   },
   {
     "name": "Worcester",
@@ -57,7 +59,8 @@
     "university": "2005",
     "rail": "P",
     "history": "The last battle of the English Civil Wars was fought here in 1651.",
-    "art": "minster"
+    "focus": 46,
+    "photo": "E63003490.jpg"
   },
   {
     "name": "Wolverhampton",
@@ -77,7 +80,8 @@
     "university": "1992",
     "rail": "E",
     "history": "The first automatic traffic lights in Britain were installed here in 1927.",
-    "art": "mill"
+    "focus": 31,
+    "photo": "E63002713.jpg"
   },
   {
     "name": "Winchester",
@@ -97,7 +101,8 @@
     "university": "2005",
     "rail": "W",
     "history": "A painted wooden Round Table has hung in the Great Hall for centuries.",
-    "art": "castle"
+    "focus": 47,
+    "photo": "E63006064.jpg"
   },
   {
     "name": "Wells",
@@ -117,7 +122,8 @@
     "university": "None",
     "rail": "",
     "history": "A row of medieval houses was built here for the men who sang in the cathedral choir.",
-    "art": "minster"
+    "focus": 36,
+    "photo": "E63005687.jpg"
   },
   {
     "name": "Wakefield",
@@ -137,7 +143,8 @@
     "university": "None",
     "rail": "K",
     "history": "Richard, Duke of York, was killed in battle here in 1460.",
-    "art": "spire"
+    "focus": 31,
+    "photo": "E63000971.jpg"
   },
   {
     "name": "Truro",
@@ -157,7 +164,8 @@
     "university": "None",
     "rail": "P",
     "history": "Work began on a new cathedral here in 1880, incorporating part of an older parish church.",
-    "art": "spire"
+    "focus": 29,
+    "photo": "E63006998.jpg"
   },
   {
     "name": "Swansea",
@@ -177,7 +185,8 @@
     "university": "2007",
     "rail": "P",
     "history": "In the nineteenth century the area was known as Copperopolis.",
-    "art": "port"
+    "focus": 61,
+    "photo": "W45000491.jpg"
   },
   {
     "name": "Sunderland",
@@ -197,7 +206,8 @@
     "university": "1992",
     "rail": "K",
     "history": "A monastery founded here in 674 was home to the young scholar Bede.",
-    "art": "bridge"
+    "focus": 50,
+    "photo": "E63000125.jpg"
   },
   {
     "name": "Stoke-on-Trent",
@@ -217,7 +227,8 @@
     "university": "1992",
     "rail": "E",
     "history": "Six neighbouring pottery towns joined together in 1910.",
-    "art": "kilns"
+    "focus": 37,
+    "photo": "E63001958.jpg"
   },
   {
     "name": "Stirling",
@@ -237,7 +248,8 @@
     "university": "1967",
     "rail": "KE",
     "history": "In 1297 an army crossing a narrow wooden bridge was defeated by William Wallace and Andrew Moray.",
-    "art": "castle"
+    "focus": 50,
+    "photo": "S52000587.jpg"
   },
   {
     "name": "Southend-on-Sea",
@@ -257,7 +269,8 @@
     "university": "None",
     "rail": "LF",
     "history": "An electric railway opened on the pleasure pier in 1890.",
-    "art": "pier"
+    "focus": 58,
+    "photo": "E63004820.jpg"
   },
   {
     "name": "Southampton",
@@ -277,7 +290,8 @@
     "university": "1952",
     "rail": "WV",
     "history": "In 1912 the Titanic began its maiden voyage from here.",
-    "art": "port"
+    "focus": 37,
+    "photo": "E63006382.jpg"
   },
   {
     "name": "Sheffield",
@@ -297,7 +311,8 @@
     "university": "1905",
     "rail": "S",
     "history": "In 1913 Harry Brearley developed a rust-resistant steel here.",
-    "art": "mill"
+    "focus": 50,
+    "photo": "E63001424.jpg"
   },
   {
     "name": "Salisbury",
@@ -317,7 +332,8 @@
     "university": "None",
     "rail": "W",
     "history": "In 1220 work began on a cathedral below the hilltop settlement it replaced.",
-    "art": "spire"
+    "focus": 72,
+    "photo": "E63006038.jpg"
   },
   {
     "name": "Salford",
@@ -337,7 +353,8 @@
     "university": "1967",
     "rail": "",
     "history": "In 1850 one of Britain's first free public lending libraries opened here.",
-    "art": "modern"
+    "focus": 61,
+    "photo": "E63001274.jpg"
   },
   {
     "name": "St Davids",
@@ -357,7 +374,8 @@
     "university": "None",
     "rail": "",
     "history": "The medieval shrine here attracted pilgrims from across Wales and beyond.",
-    "art": "minster"
+    "focus": 40,
+    "photo": "W45000293.jpg"
   },
   {
     "name": "St Asaph",
@@ -377,7 +395,8 @@
     "university": "None",
     "rail": "",
     "history": "William Morgan, who translated the Bible into Welsh, became bishop here in 1601.",
-    "art": "spire"
+    "focus": 50,
+    "photo": "W45000061.jpg"
   },
   {
     "name": "St Albans",
@@ -397,7 +416,8 @@
     "university": "None",
     "rail": "S",
     "history": "The first battle of the Wars of the Roses was fought here in 1455.",
-    "art": "minster"
+    "focus": 61,
+    "photo": "E63004441.jpg"
   },
   {
     "name": "Ripon",
@@ -417,7 +437,8 @@
     "university": "None",
     "rail": "",
     "history": "A seventh-century crypt built for St Wilfrid survives beneath the cathedral.",
-    "art": "minster"
+    "focus": 72,
+    "photo": "E63000510.jpg"
   },
   {
     "name": "Preston",
@@ -437,7 +458,8 @@
     "university": "1992",
     "rail": "E",
     "history": "The local team won the inaugural Football League season without losing a match.",
-    "art": "spire"
+    "focus": 50,
+    "photo": "E63000830.jpg"
   },
   {
     "name": "Portsmouth",
@@ -457,7 +479,8 @@
     "university": "1992",
     "rail": "WV",
     "history": "The warship Mary Rose sank just offshore in 1545.",
-    "art": "sail"
+    "focus": 40,
+    "photo": "E63006574.jpg"
   },
   {
     "name": "Plymouth",
@@ -477,7 +500,8 @@
     "university": "1992",
     "rail": "P",
     "history": "The Mayflower left England for the last time from here in 1620.",
-    "art": "light"
+    "focus": 56,
+    "photo": "E63006926.jpg"
   },
   {
     "name": "Peterborough",
@@ -497,7 +521,8 @@
     "university": "None",
     "rail": "KS",
     "history": "Mary, Queen of Scots was first buried here in 1587.",
-    "art": "minster"
+    "focus": 50,
+    "photo": "E63002720.webp"
   },
   {
     "name": "Perth",
@@ -517,7 +542,8 @@
     "university": "None",
     "rail": "KE",
     "history": "James I of Scotland was murdered in a friary here in 1437.",
-    "art": "bridge"
+    "focus": 43,
+    "photo": "S52000510.jpg"
   },
   {
     "name": "Oxford",
@@ -537,7 +563,8 @@
     "university": "Ancient",
     "rail": "PM",
     "history": "The first four-minute mile was run on a local track in 1954.",
-    "art": "college"
+    "focus": 50,
+    "photo": "E63004458.jpg"
   },
   {
     "name": "Nottingham",
@@ -557,7 +584,8 @@
     "university": "1948",
     "rail": "S",
     "history": "In 1642 Charles I raised his royal standard here at the start of the Civil War.",
-    "art": "castle"
+    "focus": 40,
+    "photo": "E63001992.jpg"
   },
   {
     "name": "Norwich",
@@ -577,7 +605,8 @@
     "university": "1963",
     "rail": "L",
     "history": "A medieval religious recluse here wrote a book now known as Revelations of Divine Love.",
-    "art": "spire"
+    "focus": 31,
+    "photo": "E63002507.jpg"
   },
   {
     "name": "Newry",
@@ -597,7 +626,8 @@
     "university": "None",
     "rail": "",
     "history": "A canal opened in 1742 to carry coal from inland pits towards the Irish Sea.",
-    "art": "bridge"
+    "focus": 66,
+    "photo": "N11000537.jpg"
   },
   {
     "name": "Newport",
@@ -617,7 +647,8 @@
     "university": "None",
     "rail": "P",
     "history": "A transporter bridge opened here in 1906, ferrying people in a suspended gondola.",
-    "art": "bridge"
+    "focus": 69,
+    "photo": "W45000557.jpg"
   },
   {
     "name": "Newcastle upon Tyne",
@@ -637,7 +668,8 @@
     "university": "1963",
     "rail": "K",
     "history": "Joseph Swan demonstrated electric street lighting on Mosley Street here in 1879.",
-    "art": "arch"
+    "focus": 40,
+    "photo": "E63000077.jpg"
   },
   {
     "name": "Milton Keynes",
@@ -657,7 +689,8 @@
     "university": "1969",
     "rail": "E",
     "history": "An artist made six concrete cows here in 1978.",
-    "art": "modern"
+    "focus": 39,
+    "photo": "E63003858.jpg"
   },
   {
     "name": "Manchester",
@@ -677,7 +710,8 @@
     "university": "1880",
     "rail": "E",
     "history": "In 1948 a machine nicknamed Baby ran a program stored in its electronic memory here.",
-    "art": "mill"
+    "focus": 35,
+    "photo": "E63001295.jpg"
   },
   {
     "name": "Derry / Londonderry",
@@ -697,7 +731,8 @@
     "university": "None",
     "rail": "",
     "history": "The city walls withstood a siege lasting 105 days in 1689.",
-    "art": "castle"
+    "focus": 57,
+    "photo": "N11000243.jpg"
   },
   {
     "name": "City of London",
@@ -717,7 +752,8 @@
     "university": "None",
     "rail": "PS",
     "history": "A fire that began in a bakery in 1666 destroyed much of the city.",
-    "art": "dome"
+    "focus": 41,
+    "photo": "E09000001.jpg"
   },
   {
     "name": "Greater London",
@@ -737,7 +773,8 @@
     "university": "1836",
     "rail": "EKSPWVLMCF",
     "history": "In 1948 this city hosted the Summer Olympics while food was still rationed.",
-    "art": "wheel"
+    "focus": 50,
+    "photo": "E12000007.jpg"
   },
   {
     "name": "Liverpool",
@@ -757,7 +794,8 @@
     "university": "1903",
     "rail": "E",
     "history": "An overhead electric railway opened along the docks in 1893.",
-    "art": "port"
+    "focus": 50,
+    "photo": "E63001374.jpg"
   },
   {
     "name": "Lisburn",
@@ -777,7 +815,8 @@
     "university": "None",
     "rail": "",
     "history": "Huguenot refugees helped develop the local linen industry in the late seventeenth century.",
-    "art": "mill"
+    "focus": 35,
+    "photo": "N11000438.jpg"
   },
   {
     "name": "Lincoln",
@@ -797,7 +836,8 @@
     "university": "1992",
     "rail": "K",
     "history": "A battle fought here in 1217 helped secure the throne of the young Henry III.",
-    "art": "minster"
+    "focus": 29,
+    "photo": "E63001650.jpg"
   },
   {
     "name": "Lichfield",
@@ -817,7 +857,8 @@
     "university": "None",
     "rail": "E",
     "history": "The author of a celebrated English dictionary was born above a bookshop here in 1709.",
-    "art": "spire"
+    "focus": 50,
+    "photo": "E63002522.jpg"
   },
   {
     "name": "Leicester",
@@ -837,7 +878,8 @@
     "university": "1957",
     "rail": "S",
     "history": "A king's remains were discovered beneath a car park here in 2012.",
-    "art": "tower"
+    "focus": 70,
+    "photo": "E63002622.jpg"
   },
   {
     "name": "Leeds",
@@ -857,7 +899,8 @@
     "university": "1904",
     "rail": "K",
     "history": "The world's first surviving motion picture footage was filmed in a local garden in 1888.",
-    "art": "tower"
+    "focus": 36,
+    "photo": "E63000784.jpg"
   },
   {
     "name": "Lancaster",
@@ -877,7 +920,8 @@
     "university": "1964",
     "rail": "E",
     "history": "The Pendle witch trials took place in the castle here in 1612.",
-    "art": "castle"
+    "focus": 44,
+    "photo": "E63000560.jpg"
   },
   {
     "name": "Kingston upon Hull",
@@ -897,7 +941,8 @@
     "university": "1954",
     "rail": "K",
     "history": "In 1642 the governor refused to let Charles I enter the town.",
-    "art": "port"
+    "focus": 50,
+    "photo": "E63000825.jpg"
   },
   {
     "name": "Inverness",
@@ -917,7 +962,8 @@
     "university": "2011",
     "rail": "KE",
     "history": "The last pitched battle on British soil took place nearby in 1746.",
-    "art": "castle"
+    "focus": 42,
+    "photo": "S52000334.jpg"
   },
   {
     "name": "Hereford",
@@ -937,7 +983,8 @@
     "university": "None",
     "rail": "P",
     "history": "A medieval map of the world drawn on a single calfskin survives in the cathedral here.",
-    "art": "minster"
+    "focus": 41,
+    "photo": "E63003830.jpg"
   },
   {
     "name": "Gloucester",
@@ -957,7 +1004,8 @@
     "university": "None",
     "rail": "P",
     "history": "Henry III was crowned here at the age of nine in 1216.",
-    "art": "minster"
+    "focus": 39,
+    "photo": "E63004269.jpg"
   },
   {
     "name": "Glasgow",
@@ -977,7 +1025,8 @@
     "university": "1451",
     "rail": "E",
     "history": "A major exhibition of industry, science and art opened in Kelvingrove Park in 1888.",
-    "art": "arch"
+    "focus": 50,
+    "photo": "S52000280.jpg"
   },
   {
     "name": "Exeter",
@@ -997,7 +1046,8 @@
     "university": "1955",
     "rail": "PW",
     "history": "A network of medieval underground passages was built here to carry fresh water.",
-    "art": "minster"
+    "focus": 33,
+    "photo": "E63006718.jpg"
   },
   {
     "name": "Ely",
@@ -1017,7 +1067,8 @@
     "university": "None",
     "rail": "KL",
     "history": "After the cathedral's central tower fell in 1322 it was replaced with an octagonal lantern.",
-    "art": "minster"
+    "focus": 33,
+    "photo": "E63002991.jpg"
   },
   {
     "name": "Edinburgh",
@@ -1037,7 +1088,8 @@
     "university": "1583",
     "rail": "KE",
     "history": "Eight uninvited theatre companies helped start a fringe festival here in 1947.",
-    "art": "castle"
+    "focus": 36,
+    "photo": "S52000233.jpg"
   },
   {
     "name": "Durham",
@@ -1057,7 +1109,8 @@
     "university": "1832",
     "rail": "K",
     "history": "Monks brought the remains of St Cuthbert here in 995.",
-    "art": "minster"
+    "focus": 35,
+    "photo": "E63000190.jpg"
   },
   {
     "name": "Dunfermline",
@@ -1077,7 +1130,8 @@
     "university": "None",
     "rail": "",
     "history": "The industrialist and philanthropist Andrew Carnegie was born here in 1835.",
-    "art": "abbey"
+    "focus": 42,
+    "photo": "S52000212.jpg"
   },
   {
     "name": "Dundee",
@@ -1097,7 +1151,8 @@
     "university": "1967",
     "rail": "KE",
     "history": "A railway bridge collapsed in a storm here in December 1879.",
-    "art": "bridge"
+    "focus": 38,
+    "photo": "S52000210.jpg"
   },
   {
     "name": "Doncaster",
@@ -1117,7 +1172,8 @@
     "university": "None",
     "rail": "K",
     "history": "The oldest of Britain's five classic horse races was first run here in 1776.",
-    "art": "spire"
+    "focus": 27,
+    "photo": "E63001229.jpg"
   },
   {
     "name": "Derby",
@@ -1137,7 +1193,8 @@
     "university": "1992",
     "rail": "S",
     "history": "A pioneering water-powered silk mill was built here in the early eighteenth century.",
-    "art": "mill"
+    "focus": 30,
+    "photo": "E63002078.jpg"
   },
   {
     "name": "Coventry",
@@ -1157,7 +1214,8 @@
     "university": "1965",
     "rail": "E",
     "history": "The ruins of a cathedral bombed in 1940 were preserved beside its modern successor.",
-    "art": "spire"
+    "focus": 37,
+    "photo": "E63003006.jpg"
   },
   {
     "name": "Colchester",
@@ -1177,7 +1235,8 @@
     "university": "1965",
     "rail": "L",
     "history": "A revolt led by Boudica destroyed the Roman colony here.",
-    "art": "castle"
+    "focus": 50,
+    "photo": "E63004104.jpg"
   },
   {
     "name": "Chichester",
@@ -1197,7 +1256,8 @@
     "university": "2005",
     "rail": "V",
     "history": "A theatre with a thrust stage opened here in 1962 under Laurence Olivier.",
-    "art": "spire"
+    "focus": 45,
+    "photo": "E63006541.jpg"
   },
   {
     "name": "Chester",
@@ -1217,7 +1277,8 @@
     "university": "2005",
     "rail": "E",
     "history": "A Roman legionary fortress here was known as Deva.",
-    "art": "castle"
+    "focus": 50,
+    "photo": "K08000001.jpg"
   },
   {
     "name": "Chelmsford",
@@ -1237,7 +1298,8 @@
     "university": "1992",
     "rail": "L",
     "history": "In 1920 a concert by Dame Nellie Melba was broadcast from a local wireless factory.",
-    "art": "mill"
+    "focus": 38,
+    "photo": "E63004442.jpg"
   },
   {
     "name": "Carlisle",
@@ -1257,7 +1319,8 @@
     "university": "2007",
     "rail": "E",
     "history": "Mary, Queen of Scots was held at the castle here in 1568.",
-    "art": "castle"
+    "focus": 67,
+    "photo": "E63000133.jpg"
   },
   {
     "name": "Cardiff",
@@ -1277,7 +1340,8 @@
     "university": "1893",
     "rail": "P",
     "history": "The first million-pound cheque is said to have been signed at the Coal Exchange here.",
-    "art": "castle"
+    "focus": 50,
+    "photo": "W45000596.jpg"
   },
   {
     "name": "Canterbury",
@@ -1297,7 +1361,8 @@
     "university": "1965",
     "rail": "SVC",
     "history": "The murder of an archbishop here in 1170 made the city a destination for pilgrims.",
-    "art": "minster"
+    "focus": 35,
+    "photo": "E63005410.jpg"
   },
   {
     "name": "Cambridge",
@@ -1317,7 +1382,8 @@
     "university": "1209",
     "rail": "KSL",
     "history": "In 1953 two researchers here proposed a double helix model for DNA.",
-    "art": "college"
+    "focus": 37,
+    "photo": "E63003443.jpg"
   },
   {
     "name": "Bristol",
@@ -1337,7 +1403,8 @@
     "university": "1909",
     "rail": "P",
     "history": "John Cabot sailed from here on the Matthew in 1497.",
-    "art": "bridge"
+    "focus": 39,
+    "photo": "E63005057.jpg"
   },
   {
     "name": "Brighton & Hove",
@@ -1357,7 +1424,8 @@
     "university": "1961",
     "rail": "VS",
     "history": "A royal seaside retreat was remodelled with domes and minarets for the Prince Regent.",
-    "art": "pavilion"
+    "focus": 50,
+    "photo": "E63006520.jpg"
   },
   {
     "name": "Bradford",
@@ -1377,7 +1445,8 @@
     "university": "1966",
     "rail": "K",
     "history": "The Independent Labour Party was founded here in 1893.",
-    "art": "mill"
+    "focus": 66,
+    "photo": "E63000803.jpg"
   },
   {
     "name": "Birmingham",
@@ -1397,7 +1466,8 @@
     "university": "1900",
     "rail": "EM",
     "history": "The world's first professional football league was proposed by a local club director in 1888.",
-    "art": "modern"
+    "focus": 35,
+    "photo": "E63002904.jpg"
   },
   {
     "name": "Belfast",
@@ -1417,7 +1487,8 @@
     "university": "1908",
     "rail": "",
     "history": "The Titanic was built and launched here in 1911.",
-    "art": "cranes"
+    "focus": 50,
+    "photo": "N11000151.jpg"
   },
   {
     "name": "Bath",
@@ -1437,7 +1508,8 @@
     "university": "1966",
     "rail": "P",
     "history": "A crescent of thirty Georgian houses was completed here in 1774.",
-    "art": "crescent"
+    "focus": 54,
+    "photo": "E63005227.jpg"
   },
   {
     "name": "Bangor (NI)",
@@ -1457,7 +1529,8 @@
     "university": "None",
     "rail": "",
     "history": "In 1944 Allied ships assembled in the bay here before the Normandy landings.",
-    "art": "pier"
+    "focus": 35,
+    "photo": "N11000564.jpg"
   },
   {
     "name": "Bangor (Wales)",
@@ -1477,7 +1550,8 @@
     "university": "2007",
     "rail": "E",
     "history": "A suspension bridge designed by Thomas Telford opened nearby in 1826.",
-    "art": "bridge"
+    "focus": 50,
+    "photo": "W45000075.jpg"
   },
   {
     "name": "Armagh",
@@ -1497,7 +1571,8 @@
     "university": "None",
     "rail": "",
     "history": "An observatory was founded here by Archbishop Richard Robinson in 1790.",
-    "art": "dome"
+    "focus": 50,
+    "photo": "N11000051.jpg"
   },
   {
     "name": "Aberdeen",
@@ -1517,6 +1592,7 @@
     "university": "1495",
     "rail": "KE",
     "history": "The local granite industry supplied stone for the nineteenth-century London Bridge.",
-    "art": "tower"
+    "focus": 36,
+    "photo": "S52000002.jpg"
   }
 ]

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { start, act, questions, automate, fromDeal } from "../src/game.ts";
@@ -39,6 +40,7 @@ test("76 distinct destinations and complete answers", () => {
   for (const k of ["code", "name"])
     assert.equal(new Set(cities.map((c) => c[k])).size, 76);
   for (const c of cities) {
+    assert.ok(existsSync("public/cities/" + c.photo), c.name);
     for (const key of [
       "home",
       "industry",
@@ -47,7 +49,7 @@ test("76 distinct destinations and complete answers", () => {
       "history",
       "status",
       "university",
-      "art",
+      "photo",
       "code",
     ])
       assert.ok(c[key]);
