@@ -851,6 +851,9 @@ dialog::backdrop {
   color: inherit;
 }
 @media (max-width: 440px) {
+  .clue .scale {
+    padding-inline: 2%;
+  }
   .tools {
     gap: 5px;
   }

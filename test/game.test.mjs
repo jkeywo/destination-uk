@@ -46,8 +46,8 @@ test("76 distinct destinations and complete answers", () => {
     );
     for (const key of [
       "home",
-      "industry",
-      "age",
+      "rainfallMm",
+      "higherQualificationsPct",
       "population",
       "history",
       "status",
@@ -75,6 +75,17 @@ test("76 distinct destinations and complete answers", () => {
   assert.equal(answer(b, 4, "Marylebone"), "Yes");
   assert.equal(answer(b, 4, "Euston"), "Yes");
   assert.equal(answer(b, 4, "Victoria"), "No");
+});
+test("rainfall and higher qualifications have rounded answers and sources", () => {
+  for (const city of cities) {
+    assert.match(answer(city, 2), /^[\d,]+[05]0 mm$/);
+    assert.match(answer(city, 3), /^\d{1,2}%$/);
+    assert.match(source(city, 2), /worldclim/);
+    assert.match(source(city, 3), /ons.gov.uk|nomisweb|scotlandscensus|nisra/);
+  }
+  const cambridge = cities.find((c) => c.name === "Cambridge");
+  assert.equal(answer(cambridge, 2), "550 mm");
+  assert.equal(answer(cambridge, 3), "56%");
 });
 test("nearest city reveals only its initial across the full deck", () => {
   assert.equal(scales[8], undefined);
@@ -176,8 +187,12 @@ test("scales separate nearby city counts and use recorded university years", () 
     [7.5, 15, 22.5],
   );
   assert.deepEqual(
+    scales[2].map((t) => t.label),
+    ["650 mm", "750 mm", "850 mm"],
+  );
+  assert.deepEqual(
     scales[3].map((t) => t.label),
-    ["34", "37", "39"],
+    ["29%", "34%", "39%"],
   );
   assert.deepEqual(
     scales[6].map((t) => t.label),

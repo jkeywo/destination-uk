@@ -4,8 +4,8 @@ import QRCode from "qrcode";
 import {
   Users,
   House,
-  Factory,
-  Cake,
+  CloudRain,
+  Scroll,
   TrainFront,
   Landmark,
   MapPinned,
@@ -56,8 +56,8 @@ import "./style.css";
 const icons = [
   Users,
   House,
-  Factory,
-  Cake,
+  CloudRain,
+  Scroll,
   TrainFront,
   Landmark,
   MapPinned,

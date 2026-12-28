@@ -10,12 +10,18 @@ The [Cabinet Office list](https://www.gov.uk/government/publications/list-of-cit
 
 Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source data © Crown copyright, Office for National Statistics, National Records of Scotland and Northern Ireland Statistics and Research Agency. The statistics have been processed for this game. This is not an official publication.
 
-- England and Wales outside London, 60 built-up areas. [ONS Census 2021 towns and cities](https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/townsandcitiescharacteristicsofbuiltupareasenglandandwalescensus2021), tables 1, 2, 5 and 9, sheets c and d. Cambridge, Preston and Newport are disambiguated by their parent areas.
-- [Nomis Census 2021](https://www.nomisweb.co.uk/sources/census_2021_bulk) TS001, TS007, TS044 and TS060. Greater London uses the region and City of London uses the local authority. Exclude subtotals when calculating single-year medians or comparing industry sections.
-- Scotland, eight localities. [NRS Census 2022 Index](https://www.nrscotland.gov.uk/publications/2022-census-geography-products/) links output areas to census localities via CLOC2022. Sum output area resident totals and [2022 output area tables](https://www.scotlandscensus.gov.uk/documents/2022-output-area-data/) UV103, UV402 and UV605 for age, housing and industry. A dash in count cells indicates zero.
-- Northern Ireland, six settlements. [NISRA Census 2021 settlement tables](https://www.nisra.gov.uk/publications/census-2021-main-statistics-settlements-and-wards-northern-ireland), MS-A01, MS-A05, MS-E06, MS-H06. Use the all-person counts for industry and combine the flat subtypes.
+- England and Wales outside London, 60 built-up areas. [ONS Census 2021 towns and cities](https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/townsandcitiescharacteristicsofbuiltupareasenglandandwalescensus2021), tables 1, 5 and 7, sheets c and d. Cambridge, Preston and Newport are disambiguated by their parent areas.
+- [Nomis Census 2021](https://www.nomisweb.co.uk/sources/census_2021_bulk) TS001, TS044 and TS067. Greater London uses the region and City of London uses the local authority.
+- Scotland, eight localities. [NRS Census 2022 Index](https://www.nrscotland.gov.uk/publications/2022-census-geography-products/) links output areas to census localities via CLOC2022. Sum output area resident totals and [2022 output area tables](https://www.scotlandscensus.gov.uk/documents/2022-output-area-data/) UV402 and UV501 for housing and qualifications. A dash in count cells indicates zero.
+- Northern Ireland, six settlements. [NISRA Census 2021 settlement tables](https://www.nisra.gov.uk/publications/census-2021-main-statistics-settlements-and-wards-northern-ireland), MS-A01, MS-E06 and MS-G01. Combine the flat subtypes.
 
-The code field identifies the statistical area. These are different national geographies and census years. Housing compares households, industry compares employed residents, and the median is a whole year. Wholesale and retail includes vehicle repair. Professional activities include scientific and technical work. Population rounds to the nearest 1,000 or nearest 100 below 10,000.
+The code field identifies the statistical area. These are different national geographies and census years. Housing compares households. Population rounds to the nearest 1,000 or nearest 100 below 10,000.
+
+Higher qualifications are shown as a whole percentage of residents aged 16 and over. England, Wales and Northern Ireland use Level 4 and above, including HNCs, HNDs and degrees. For Scotland, add the UV501 categories for further education and sub-degree higher education, and degree level or above. [Scottish qualification categories](https://www.scotlandscensus.gov.uk/metadata/highest-level-of-qualification/) differ, so comparisons are approximate.
+
+## Rainfall
+
+Annual precipitation estimates use [WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html) (Fick and Hijmans, 2017, [doi:10.1002/joc.5086](https://doi.org/10.1002/joc.5086)). Sum the twelve monthly means for 1970–2000 from the 2.5 arc-minute precipitation grids at the city centre coordinates. The values include snow as water equivalent. Round answers and quartile labels to the nearest 50 mm.
 
 ## Geography
 

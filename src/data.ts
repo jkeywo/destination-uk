@@ -51,12 +51,15 @@ function scale(
     label: format(value),
   }));
 }
+const rainfall = (n: number) => round(n, 50) + " mm";
+const percentage = (n: number) => Math.round(n) + "%";
 export const scales: Partial<Record<number, ReturnType<typeof scale>>> = {
   0: scale(
     (c) => c.population,
     (n) => Math.round(n / 1000) + "k",
   ),
-  3: scale((c) => c.age),
+  2: scale((c) => c.rainfallMm, rainfall),
+  3: scale((c) => c.higherQualificationsPct, percentage),
   6: scale(nearby),
   10: scale(fromLondon, (n) => Math.round(n) + " mi"),
   13: scale((c) => Number(c.university)),
@@ -64,10 +67,13 @@ export const scales: Partial<Record<number, ReturnType<typeof scale>>> = {
 const notes = "https://github.com/jkeywo/destination-uk/blob/main/DATA.md";
 export function source(c: City, id: number): string {
   switch (id) {
+    case 2:
+      return "https://www.worldclim.org/data/worldclim21.html";
     case 0:
     case 1:
-    case 2:
     case 3:
+      if (id === 3 && c.nation === "NIR")
+        return "https://www.nisra.gov.uk/publications/census-2021-main-statistics-qualifications-tables";
       if (c.nation === "SCT")
         return id === 0
           ? "https://www.nrscotland.gov.uk/publications/2022-census-geography-products/"
@@ -118,9 +124,9 @@ export function answer(a: City, id: number, option = ""): string {
     case 1:
       return a.home;
     case 2:
-      return a.industry;
+      return rainfall(a.rainfallMm);
     case 3:
-      return a.age + " years";
+      return percentage(a.higherQualificationsPct);
     case 4:
       return yes(
         stations.includes(option) &&

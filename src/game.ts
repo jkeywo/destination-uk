@@ -46,8 +46,8 @@ export const cityRadiusMiles = 30;
 export const questions = [
   { q: "What is the population?" },
   { q: "What is the most common type of home?" },
-  { q: "Which industry employs the most residents?" },
-  { q: "What is the median age?" },
+  { q: "How much rain falls here in an average year?" },
+  { q: "What percentage of residents aged 16 and over have higher qualifications?" },
   {
     q: "Is there a direct train from a chosen London station?",
     options: stations,
